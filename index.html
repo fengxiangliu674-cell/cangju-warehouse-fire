@@ -1,0 +1,571 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c1322"><title>仓炬 · 仓库火灾智能预警平台 | 交互演示</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23ff943e'/%3E%3Cpath d='M8 18 L20 8 L32 18 V31 H23 V22 H17 V31 H8Z' fill='white'/%3E%3C/svg%3E"><style>*{box-sizing:border-box}
+:root{font:14px/1.52 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;--accent:#047d74;--page:#f2f6f7;--card:#fff;--ink:#182e38;--muted:#667d87;--edge:#dfe8ea;--dim:#f4f7f8;--hue:#dff4ef;--r:17px;--btn:#fff;--nav:#103d40;--pad:22px;--gap:18px}
+body.depot{--page:#0b101c;--card:#141e2e;--dim:#1b283c;--edge:#28394e;--ink:#f0f5ff;--muted:#98acc6;--accent:#ffab59;--hue:#362d2a;--r:12px;--btn:#18202a;--pad:22px;background-image:radial-gradient(ellipse at top,#1b2d48aa,transparent 66%);color-scheme:dark}
+body{margin:0;background:var(--page);color:var(--ink);font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}button,select{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--card);border:1px solid var(--edge);border-radius:9px;padding:9px 14px;line-height:1.4;font-size:13px;font-weight:550;cursor:pointer;transition:background .18s,border .18s,color .18s,box-shadow .18s;white-space:nowrap}
+button:hover,select:hover{border-color:var(--accent);color:var(--accent)}button:focus-visible,select:focus-visible,.tag:focus-visible{outline:3px solid #44a6eb;outline-offset:2px}
+svg{flex:none;vertical-align:middle}h1,h2,h3,h4,p{margin:0}h1{font-size:26px;letter-spacing:.015em}h2{font-size:24px}h3,h4,.badge,header>span,.row,.actions,.route,.identity,.legend,.headrow,.selectrow,.choices,.call,.controls .row{display:flex;align-items:center;gap:9px}
+h3{font-size:16px}h3 svg,h4 svg,.accent{color:var(--accent)}h4{font-size:15px;margin:20px 0 10px}
+p{color:var(--muted);font-size:14px;line-height:1.75}small,.tiny{font-size:12px;color:var(--muted);font-weight:450}em{font-style:normal}
+.row,.selectrow,.headrow{justify-content:space-between}button.primary,.selected,.primary:hover{background:var(--accent);color:var(--btn);border-color:var(--accent)}button.primary:hover,.selected:hover{filter:brightness(1.07);color:var(--btn)}
+button.square{padding:6px;border:none;background:none;color:var(--muted)}
+button.link{border:0;background:none;padding:4px;color:var(--accent);font-size:13px}
+button.link:hover{text-decoration:underline}
+button.square:hover{color:var(--accent);background:var(--dim)}
+aside{position:fixed;width:211px;inset:0 auto 0 0;background:radial-gradient(circle at top left,#185558,transparent 48%),var(--nav);color:#fff;padding:28px 15px;display:flex;flex-direction:column;z-index:3}
+.brand{color:inherit;border:0;background:none;display:flex;justify-content:flex-start;padding:0;text-align:left;gap:12px}.brand:hover{color:inherit}
+.brand>span{width:43px;height:43px;background:var(--accent);color:var(--btn);display:grid;place-items:center;border-radius:12px}
+.dorm .brand{padding:0 12px}.dorm .brand>span{background:#93eed4;color:#0e4541}
+.brand b{font-size:23px;line-height:1.15;letter-spacing:2px}.brand small{color:inherit;opacity:.76;font:600 9px Arial;display:block;margin-top:4px;white-space:pre;letter-spacing:1.6px}.brand strong{font-size:15px;letter-spacing:.02em;border-left:1px solid var(--edge);padding-left:15px}
+.areaLabel{color:#bbd8d6;font-size:13px;margin:13px 0 33px 12px;letter-spacing:1px}
+nav{display:flex;gap:6px}.dorm nav{flex-direction:column}nav button,.info,.dotButton{border:0;background:transparent;color:inherit}nav button{justify-content:flex-start;color:var(--muted);font-size:14px;padding:11px 13px;gap:10px}
+.dorm nav button{color:#c0dbd8;padding:14px 17px;gap:14px}
+.dorm nav button.active,.dorm nav button:hover{background:#dbf8ec16;color:white}
+.dorm nav button.active{background:#b4f4df;color:#113f3b;font-weight:700}
+.depot nav button.active,.depot nav button:hover{background:#ffaa5019;color:var(--accent)}
+nav em{color:white;font:600 11px Arial;background:#e55743;padding:3px 5px;border-radius:6px;margin-left:auto}
+.guide{margin-top:auto;background:#ffffff0d;border-radius:12px;padding:16px 14px 12px}.guide b{font-size:13px;color:#b5f5e4;display:flex;gap:6px}.guide p{font-size:12px;color:#bcd4d3;margin:8px 0}.info{padding:4px 0;color:inherit}.dorm .info:hover{color:#b5f5e4}
+.dorm main{margin-left:211px}
+header{display:flex;align-items:center;justify-content:space-between;min-height:65px;padding:0 3%;background:var(--card);border-bottom:1px solid var(--edge)}
+.depot header{min-height:73px;background:#101928;padding:0 2.6%;gap:20px}
+header>span{font-size:14px;font-weight:550}.badge{border-radius:30px;padding:5px 10px;color:var(--accent);background:var(--hue);font-size:12px;gap:5px}.dotButton{padding:4px}.depot .info{font-size:0;gap:0}
+time{font:550 14px Consolas,monospace;color:var(--muted);margin:0 9px}
+#page{max-width:1610px;padding:23px clamp(20px,2.7vw,48px);margin:auto}.headrow{margin-bottom:19px}.headrow p{font-size:13px;margin-top:3px}.headrow button{min-height:41px;padding-inline:16px}
+.panel{background:var(--card);border:1px solid var(--edge);box-shadow:0 3px 12px #16293204;border-radius:var(--r);min-width:0;overflow:hidden}
+.depot .panel{box-shadow:0 6px 14px #0000000b}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-bottom:var(--gap)}
+.stat{display:flex;align-items:center;justify-content:flex-start;gap:15px;position:relative;padding:17px 20px;text-align:left}
+.sym{background:#e1eefc;color:#3078c9;width:46px;height:46px;display:grid;place-items:center;border-radius:13px;flex-shrink:0}
+.k1 .sym{background:#dff4ed;color:#119677}.k2 .sym{background:#fff1d6;color:#cb7408}.k3 .sym{background:#ffebe7;color:#da594d}
+.depot .sym{background:#4387e820;color:#70b1ff}.depot .k1 .sym{color:#4ddab6;background:#32c4aa20}.depot .k2 .sym{color:#ffb75c;background:#ffae4a20}.depot .k3 .sym{color:#f7807c;background:#e7545420}
+.num{font-size:12px;color:var(--muted)}.num strong{font-size:28px;color:var(--ink);font-weight:680;margin-right:3px;line-height:1.3}.stat small{display:block;margin-bottom:3px;font-size:13px}.stat .tiny{position:absolute;right:17px;bottom:20px}.stat:hover{border-color:var(--accent);transform:translateY(-1px)}
+.twocol{display:grid;grid-template-columns:minmax(0,1.89fr) minmax(335px,1fr);gap:var(--gap)}
+.twocol>*{min-width:0}.twocol.equal{grid-template-columns:repeat(2,minmax(0,1fr))}
+.depot .twocol:not(.equal){grid-template-columns:minmax(0,2.05fr) minmax(350px,1fr)}
+.below{margin-top:var(--gap)}.below>.panel,.below>div>.panel{height:100%}
+.title{min-height:60px;padding:12px var(--pad);border-bottom:1px solid var(--edge)}
+.tabs{display:inline-flex;gap:2px;background:var(--dim);padding:3px;border-radius:9px}
+.tabs button{border:0;background:transparent;font-size:12px;padding:5px 11px;color:var(--muted);border-radius:6px}
+.tabs button:hover{color:var(--accent)}.tabs button.on{background:var(--card);color:var(--accent);font-weight:650;box-shadow:0 1px 5px #0f233516}
+.depot .tabs button.on{background:#354159}
+.space,.spot{display:flex;flex-direction:column;height:100%}
+.canvas{display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;isolation:isolate;flex:1;min-height:360px;background:radial-gradient(closest-side,#daebeea1,transparent),linear-gradient(#f8fbfc,#edf5f7)}
+.canvas:before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#7198a538 .85px,transparent 1px);background-size:17px 17px}
+.depot .canvas{background:radial-gradient(ellipse at 55% 34%,#233650,#101a2b 80%)}
+.depot .canvas:before{background-image:linear-gradient(#46637e22 1px,transparent 1px),linear-gradient(90deg,#46637e22 1px,transparent 1px);background-size:25px 25px;mask-image:linear-gradient(0deg,transparent,#000 25%,#000)}
+.floor{position:absolute;top:15px;left:19px;z-index:1}.floor .tabs{background:var(--card);border:1px solid var(--edge);box-shadow:0 2px 5px #10253909}
+.floor .tabs button.on{color:white;background:var(--accent)}.floor>span{color:var(--muted);font-size:12px}.model{width:97%;max-height:410px;overflow:visible;display:block;margin:33px 0 26px;user-select:none}
+.depot .model{margin:22px 0 26px}
+.room,.tag{cursor:pointer}.room:hover{filter:brightness(1.055)}.tag:hover rect{stroke:#159dde;stroke-width:3}
+.legend{position:absolute;bottom:13px;justify-content:center;gap:18px;font-size:12px;color:var(--muted);z-index:1}.legend span,.pill{display:inline-flex;align-items:center;gap:6px}
+i{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}.l0{--t:#0d9070;--bg:#e3f6f0}.l1{--t:#2674bf;--bg:#e8f3ff}.l2{--t:#ae6200;--bg:#fff3d9}.l3{--t:#c83d31;--bg:#ffe9e6}
+.depot .l0{--t:#4dd7ac;--bg:#1b393c}.depot .l1{--t:#76b6ff;--bg:#1b3251}.depot .l2{--t:#ffb458;--bg:#3a302b}.depot .l3{--t:#ff8b89;--bg:#42282f}
+.pill{padding:4px 10px;border-radius:20px;background:var(--bg);color:var(--t);font-size:12px;font-weight:600}.pill i{width:7px;height:7px;background:currentColor}
+.spot{padding-bottom:var(--pad)}.identity{padding:14px var(--pad) 8px;gap:4px}.identity span{margin-left:7px;color:var(--muted);font-size:13px;margin-right:auto}
+.meters{display:grid;grid-template-columns:repeat(2,1fr);margin:6px var(--pad) 16px;gap:9px;flex:1}
+.meters>div{display:flex;flex-direction:column;justify-content:center;gap:3px;background:var(--dim);border-radius:11px;padding:10px 14px}
+.meters span,.range span,.call span{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}.meters b{font:650 21px/1.3 "Segoe UI",sans-serif;letter-spacing:.02em}.meters small{font-size:13px}
+.dorm .meters>div:last-child{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}
+.call{background:var(--bg);color:var(--t);border-radius:10px;margin:0 var(--pad);padding:11px 13px}.call span,.call .link{color:inherit}.call .link{margin-left:auto}.more{justify-content:center;margin-top:14px;flex-wrap:wrap}
+.plot{padding:13px var(--pad) 16px}.plot .chart{display:block;width:100%;margin-top:15px;max-height:188px;color:var(--muted)}.chart text{font-size:12px;fill:currentColor}
+.recent{padding:0 var(--pad)}.recent button{display:flex;justify-content:flex-start;width:100%;padding:15px 0;gap:12px;text-align:left;border:none;border-bottom:1px solid var(--edge);border-radius:0}.recent button:last-child{border:none}.recent b{display:block;font-size:14px}.recent small{display:block;margin-top:6px;white-space:normal}.recent em{margin-left:auto;font-size:12px;color:var(--muted)}
+.map2{display:grid;grid-template-columns:repeat(4,1fr);width:100%;padding:62px 24px 42px;gap:10px}.map2 button{background:var(--card);color:var(--t);display:flex;flex-direction:column;gap:5px;padding:15px 4px}.map2 button.picked,.map2 button:hover{border-color:currentColor;background:var(--bg)}.map2 b{font-size:20px}.map2 em{font-size:12px}.lane{grid-column:1/-1;text-align:center;font-size:12px;color:var(--muted)}.aisles button{padding:8px 0;gap:3px}
+.scroll{overflow:auto;max-width:100%}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left;font-size:13px}td,th{font-weight:450;border-bottom:1px solid var(--edge);padding:15px 16px}th{background:var(--dim);font-size:12px;color:var(--muted)}td:first-child,th:first-child{padding-left:var(--pad)}tr:last-child td{border-bottom:none}td button{padding:6px 10px}tr:hover td{background:var(--dim)}
+.selectrow{padding:15px var(--pad)}.bodybox{padding:var(--pad)}.choices{flex-wrap:wrap;margin:16px 0}.range{display:flex;flex-wrap:wrap;justify-content:space-between;gap:7px;padding:12px 0}.range span{font-size:14px;color:var(--ink)}.range b{color:var(--accent)}
+input[type=range]{display:block;cursor:pointer;width:100%;accent-color:var(--accent);margin:3px 0}
+.note,.footnote,footer{font-size:12px;color:var(--muted);margin-top:15px}.note{background:var(--dim);padding:12px;border-radius:9px}
+#ranges{margin-bottom:15px}.out{background:var(--bg);color:var(--t);padding:15px;border-radius:10px}.out>b{font-size:18px}.out p{color:inherit;margin-top:4px;font-size:13px}
+.bar{display:flex;gap:14px;align-items:center;font-size:13px;padding:8px 0}.bar span{width:72px}.bar div{flex:1;background:var(--dim);height:9px;border-radius:6px}.bar i{display:block;height:100%;background:var(--accent);border-radius:6px}.bar b{text-align:right;width:62px}
+.route{border-bottom:1px solid var(--edge);padding:12px 0}.route span,.route select{margin-left:auto}.route b{font-weight:550}.route small{background:var(--dim);padding:2px 6px}
+.cases select{margin-left:auto}.cases{margin-bottom:18px}.controls{padding:15px var(--pad)}.controls .row{gap:10px}.controls b{margin-right:auto}.controls input{margin:16px 0 4px}.task{display:flex;width:100%;margin-top:8px;justify-content:flex-start;white-space:normal}.task.yes{background:var(--hue);color:var(--accent);border-color:transparent}.trial{min-height:250px}.trial .model{margin:17px 0 25px}#side .meters{margin-top:18px;margin-bottom:0}#side .meters>div{padding-block:7px}#side .task{padding-block:7px}
+.empty{text-align:center;margin:30px}.send{margin-top:18px}footer{display:flex;gap:8px;justify-content:center;align-items:flex-start;margin:24px 0 6px;line-height:1.7}footer svg{margin-top:2px}dialog{background:var(--card);color:var(--ink);border:1px solid var(--edge);padding:0;width:min(490px,95vw);border-radius:var(--r);max-height:90dvh;box-shadow:0 16px 70px #0003}dialog.wide{width:min(1200px,97vw)}dialog::backdrop{background:#0c192775;backdrop-filter:blur(4px)}dialog p{margin:12px 0}dialog .meters{margin:10px 0}.zoom .model{max-height:65vh;width:100%}#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:34px;pointer-events:none;z-index:30;background:var(--ink);color:var(--card);box-shadow:0 6px 30px #0f172c22;padding:12px 20px;border-radius:10px;opacity:0;transition:opacity .2s;max-width:94vw;width:max-content}#toast.show{opacity:1}
+
+
+.badge{white-space:nowrap;flex:none}
+@media(min-width:1221px) and (max-width:1550px){.depot .brand strong{display:none}.depot nav{gap:1px}.depot nav button{font-size:13px;gap:7px;padding-inline:11px}}
+@media(max-width:900px){nav,.dorm nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px!important;overflow:visible!important}.dorm nav button,.depot nav button{white-space:nowrap;padding:9px 3px!important;font-size:12px!important;gap:3px!important}.dorm nav button:not(.active),.depot nav button:not(.active){background:#ffffff08}nav em{margin:0;padding:2px 4px}.dorm .guide{display:none}nav .guidebtn{display:flex}.depot nav .guidebtn{display:flex}}
+@media(min-width:901px){nav .guidebtn{display:none}}
+@media(max-width:530px){.depot .brand:after{content:"仓库火灾智能预警";font-size:12px;font-weight:500;color:var(--muted)}.depot header .info,.depot header time{display:none!important}.depot .brand{gap:7px}.headrow .pause{padding:8px!important}.dorm .model .tag text,.depot .model .tag text{font-size:19px}.model .tag>rect{transform:scale(1.22,1.35)}.depot .brand small{letter-spacing:.8px}}
+@media(max-width:345px){.depot .brand:after{display:none}.dorm nav button,.depot nav button{font-size:11px!important}}
+@media(max-width:1400px){.stat .tiny{font-size:11px;right:12px}.stat{gap:11px;padding:16px}.depot .brand strong{display:none}.depot nav button{padding:11px}.dorm .stat .tiny{display:none}}
+@media(max-width:1220px){:root,body.depot{--gap:14px;--pad:16px}.stat .tiny{display:none}aside{width:176px;padding:24px 10px}.dorm main{margin-left:176px}.depot header{padding:0 18px;gap:12px}.depot nav{gap:3px}.depot nav button{gap:6px;padding:11px 8px;font-size:13px}.depot time{display:none}.model{width:100%}.dorm .twocol:not(.equal){grid-template-columns:minmax(0,1.6fr) minmax(306px,1fr)}}
+@media(max-width:1040px){.depot .brand b{font-size:20px}.depot .brand>span{width:34px;height:34px}.depot nav svg{display:none}.depot .actions .badge{font-size:12px}.stat{padding:14px;gap:10px}.stat .sym{width:36px;height:36px}.stat strong{font-size:23px}.dorm aside{width:141px}.dorm main{margin-left:141px}.dorm .brand{padding-left:4px}.areaLabel{font-size:12px;margin-left:4px}.dorm nav button{padding:13px 7px;gap:7px;font-size:13px}.dorm .guide{padding-inline:8px}.meters>div{padding-inline:9px}.call{padding:10px;gap:6px}.space .title{padding-inline:13px}.map2{padding-inline:12px}.guide p{display:none}.depot .twocol:not(.equal){grid-template-columns:minmax(0,1.7fr) minmax(310px,1fr)}}
+@media(max-width:900px){
+.dorm aside,.depot header{width:100%;position:static;display:flex;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0;padding:14px 18px 0}
+.dorm main{margin:0}.dorm header{min-height:45px;padding-inline:18px}.dorm .guide{display:none}
+.areaLabel{margin:0 8px;font-size:13px}.brand{order:0}.brand>span{width:35px;height:35px}.brand b{font-size:19px}.brand small{font-size:8px}
+nav,.dorm nav{flex-direction:row;order:3;gap:2px;width:100%;overflow-x:auto;scrollbar-width:none;padding:12px 0 10px}.depot nav button,.dorm nav button{padding:9px 12px;font-size:13px;flex:1;justify-content:center}
+#page{padding:18px}.headrow{margin-bottom:15px}.headrow h1{font-size:22px}.depot .brand strong{display:block;font-size:14px}.depot time{display:block}.depot nav svg,.dorm nav svg{display:none}
+.dorm .twocol:not(.equal),.depot .twocol:not(.equal){grid-template-columns:minmax(0,1.6fr) minmax(292px,1fr)}.twocol.equal{grid-template-columns:1fr}.floor{top:11px;left:10px}.stat{padding:12px}.num strong{font-size:22px}
+}
+@media(max-width:760px){
+:root,body.depot{--gap:13px;--r:13px;--pad:16px}
+.dorm .twocol:not(.equal),.depot .twocol:not(.equal),.twocol{grid-template-columns:minmax(0,1fr)}
+.stats{grid-template-columns:repeat(2,1fr);gap:10px}.stat{padding:11px 14px;gap:12px}.stat small{font-size:12px;margin:0 0 1px}.stat .sym{width:37px;height:37px;border-radius:10px}.stat strong{font-size:23px}.stat .sym svg{width:21px}
+.headrow p{display:none}.headrow h1{font-size:21px}.headrow button{padding:8px 10px;min-height:36px;font-size:12px}.headrow .actions{gap:5px}.pause{font-size:0!important;gap:0}
+.canvas{min-height:unset}.model,.depot .model{width:100%;margin:46px 0 36px}
+.depot .model{margin-top:28px}.legend{bottom:11px;font-size:11px;gap:11px}
+.title{min-height:53px;padding:11px var(--pad);gap:6px}.title h3{font-size:15px;gap:6px}
+.meters{gap:8px}.meters>div{padding:10px 13px}.identity{padding-top:10px}.call{padding-inline:13px}.identity h2{font-size:21px}.meters b{font-size:19px}.map2{padding-top:55px;gap:7px}.map2 b{font-size:15px}.map2 button{padding:8px 0;gap:4px}.map2 svg{height:19px}
+#page{padding:15px 13px}.dorm aside,.depot header{padding:12px 13px 0}.dorm header{padding:0 14px;min-height:41px}.dorm header>span{font-size:12px;gap:4px}.badge{padding:4px 7px;font-size:11px}.depot .brand strong{display:none}.depot time,time{font-size:12px;margin:0}.dotButton{display:none}
+.depot nav button,.dorm nav button{font-size:12px;padding:8px 10px}.tabs button{font-size:12px;padding:5px 9px}.trial .model{margin:15px 0 33px}
+.cases{gap:7px;margin:12px 0}.cases button,.cases select{font-size:12px;padding:8px}.cases select{margin-left:0}.choices button{padding:8px}.controls .row{gap:4px}.controls button{font-size:12px;padding:7px}.controls b{font-size:12px}.controls .tabs button{padding:4px 6px}h3 svg{display:none}.route select{padding-inline:7px}.plot{padding-inline:10px}.plot .chart{max-height:unset}.chart text{font-size:16px}.guide{display:none}.title:has(.tabs){flex-wrap:wrap}#toast{font-size:13px}.bodybox p{font-size:13px}.bar{gap:5px}footer{margin-top:17px}.headrow{margin-bottom:13px}
+}
+@media(max-width:375px){.stat{padding:9px;gap:8px}.areaLabel{font-size:12px}.stat .sym{width:30px;height:32px}.headrow h1{font-size:18px}.headrow button{padding:7px}header time,.depot time{display:none}.controls button svg{display:none}.plot .tabs button{padding:4px 6px}.meters>div{padding-inline:8px}.title{padding:9px 12px}.range span{font-size:13px}.controls{padding:10px}.call{margin:0 12px}.identity span{font-size:12px}.plot b{font-size:12px}}
+@media(max-height:680px) and (min-width:901px){.guide{display:none}aside{overflow-y:auto}.areaLabel{margin-bottom:17px}.dorm nav button{padding-block:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body class="depot"><div id="root"></div><dialog id="box"></dialog><div id="toast" role="status"></div><script>'use strict';
+const D=false,RAW={"model":{"mu":[33.261416666666676,44.06358333333336,14.840749999999995,3.381250000000003,21.617916666666645,31.53],"sd":[23.621368920105418,18.131405502416413,15.448739358628366,4.000171676003422,17.91702878994514,23.257459735176006],"train":[[58.8,30.9,9.5,-0.7,19.6,70.4,1.0],[49.2,44.0,30.9,2.8,16.6,15.3,3.0],[21.0,41.3,13.8,6.7,22.8,50.0,2.0],[8.5,28.5,1.6,1.5,0.3,36.0,0.0],[37.4,48.3,20.1,0.4,13.4,39.4,3.0],[63.0,51.0,49.0,2.7,32.9,1.4,3.0],[81.0,24.0,29.2,1.0,23.8,8.7,3.0],[35.4,22.6,6.3,-1.3,13.4,60.3,1.0],[58.5,52.3,37.1,5.0,2.8,21.6,3.0],[37.5,56.6,32.4,-0.2,9.4,2.4,3.0],[4.8,24.7,7.1,-2.4,4.4,10.6,0.0],[23.1,73.5,0.0,7.8,0.0,0.0,2.0],[32.6,35.4,8.0,0.6,26.0,63.4,1.0],[2.0,27.4,0.7,0.6,8.7,16.2,0.0],[41.5,51.2,42.6,6.9,23.1,17.8,3.0],[2.5,39.7,2.3,-0.4,13.4,16.5,0.0],[82.5,60.1,17.2,8.9,28.5,33.7,3.0],[41.7,19.5,3.1,1.7,28.2,76.1,1.0],[47.6,57.0,33.6,1.2,70.3,10.8,4.0],[29.3,61.5,14.2,8.3,8.0,3.9,2.0],[13.9,24.3,1.8,0.6,2.7,0.0,0.0],[10.6,27.0,2.0,1.2,16.6,23.3,0.0],[47.6,29.0,0.0,1.4,13.0,89.2,1.0],[62.7,30.1,29.8,4.0,20.2,43.4,3.0],[1.9,34.4,3.0,-0.3,17.8,7.9,0.0],[3.0,27.1,4.9,0.3,11.2,0.0,0.0],[50.4,59.8,36.7,2.6,72.0,44.0,4.0],[100.0,88.2,42.6,3.4,37.2,18.4,4.0],[90.1,83.3,45.0,1.1,12.6,20.8,4.0],[30.9,23.6,0.4,1.9,24.2,100.0,1.0],[28.1,10.3,8.7,1.9,18.1,65.7,1.0],[47.5,39.5,1.4,2.0,19.4,39.7,1.0],[6.3,24.7,5.3,1.4,0.0,15.4,0.0],[10.5,23.9,5.3,-1.0,11.8,0.0,0.0],[54.4,27.5,4.9,-1.0,21.1,84.4,1.0],[24.9,56.3,4.8,8.6,19.2,0.0,2.0],[44.1,68.0,14.6,8.5,18.9,21.8,4.0],[74.5,57.5,43.4,2.4,40.8,24.0,4.0],[89.5,60.1,61.6,13.0,70.8,51.2,4.0],[25.4,32.8,2.6,1.6,39.9,38.5,1.0],[1.9,40.5,0.0,-1.0,9.8,79.6,1.0],[22.5,27.2,10.7,-0.2,18.4,51.8,1.0],[68.1,79.4,23.3,2.2,51.6,62.2,4.0],[18.6,85.6,11.1,11.5,24.5,6.6,2.0],[85.2,78.8,56.0,12.2,11.7,30.5,4.0],[24.8,49.8,35.0,3.0,9.8,0.0,3.0],[46.4,25.2,3.3,1.1,16.6,61.9,1.0],[91.8,50.6,28.3,-4.6,58.2,32.1,4.0],[36.9,26.6,0.0,0.5,5.6,91.5,1.0],[2.1,77.0,6.5,12.9,15.6,20.5,2.0],[68.1,32.6,45.2,2.7,31.1,44.2,3.0],[5.3,39.6,0.0,-2.7,24.7,27.6,3.0],[91.0,41.8,44.4,1.7,21.9,30.1,4.0],[14.4,53.3,10.4,3.7,0.0,17.7,2.0],[31.0,28.8,2.9,1.6,19.4,29.2,1.0],[0.0,37.1,4.6,-2.0,14.0,14.1,0.0],[10.9,24.1,5.1,1.4,12.3,2.6,0.0],[6.0,43.4,3.1,0.3,13.6,15.4,1.0],[26.0,56.9,7.4,7.3,20.0,23.3,2.0],[6.1,59.9,8.4,10.6,10.3,27.8,2.0],[47.9,31.8,6.3,-0.2,12.5,76.1,1.0],[6.5,30.7,2.3,1.4,12.9,12.5,0.0],[46.6,54.3,13.2,4.7,0.0,3.6,3.0],[42.6,22.8,6.0,1.9,27.6,60.1,1.0],[13.6,29.0,5.2,-0.5,4.4,8.5,0.0],[1.7,61.3,11.3,6.5,25.3,21.8,3.0],[0.0,30.8,10.2,2.7,5.3,20.9,2.0],[50.2,53.8,38.4,8.5,49.9,27.6,4.0],[40.3,33.5,8.0,-0.5,14.8,79.4,1.0],[4.7,58.7,0.0,8.1,18.2,29.8,2.0],[5.5,31.7,3.0,0.7,9.4,29.0,0.0],[17.8,27.2,0.0,0.7,13.3,15.5,0.0],[13.4,16.0,4.1,0.2,1.2,7.4,0.0],[36.9,46.5,2.4,2.0,8.4,0.0,2.0],[47.6,11.6,41.4,-1.2,22.0,31.9,3.0],[0.0,23.8,2.1,1.3,2.2,15.8,0.0],[45.6,30.0,6.9,0.2,12.8,45.5,1.0],[13.0,66.4,9.9,7.0,20.2,32.2,2.0],[20.8,92.8,1.5,7.7,19.0,17.7,2.0],[25.8,78.4,3.4,-1.2,7.8,19.6,2.0],[36.1,40.3,7.9,11.5,19.5,49.9,2.0],[23.6,41.3,31.4,5.6,24.3,33.0,3.0],[15.6,31.6,39.9,2.3,17.0,16.3,3.0],[51.0,43.4,59.2,0.4,5.1,15.2,3.0],[15.1,31.8,19.6,3.3,5.3,34.3,3.0],[73.5,56.7,33.4,5.9,20.0,30.3,3.0],[23.3,54.9,3.3,2.7,14.8,18.1,2.0],[0.5,76.3,3.4,12.5,15.6,43.4,2.0],[39.8,31.9,8.7,1.2,18.4,44.5,1.0],[62.2,56.0,21.2,10.4,41.6,50.9,4.0],[71.5,62.6,71.5,7.8,63.6,12.9,4.0],[0.0,34.5,0.0,0.0,6.7,15.4,0.0],[6.8,24.1,6.3,2.0,10.0,26.4,0.0],[7.4,25.6,1.2,0.8,12.3,18.3,0.0],[15.1,62.9,6.1,4.7,10.9,10.5,2.0],[35.2,57.2,18.9,1.4,59.2,39.8,4.0],[16.4,48.5,20.2,12.9,22.7,45.5,2.0],[10.9,49.7,1.7,2.0,21.4,24.0,3.0],[45.7,45.0,27.2,9.4,66.2,35.2,4.0],[5.1,26.1,5.0,-1.8,15.7,11.2,0.0],[52.7,37.2,27.0,2.6,25.7,29.3,3.0],[7.2,35.1,4.4,-1.8,4.3,13.0,0.0],[46.5,15.9,7.1,-1.4,33.1,67.6,1.0],[0.0,76.4,2.1,6.1,15.7,24.7,2.0],[32.6,40.2,39.2,0.1,10.9,31.5,3.0],[12.1,48.0,3.2,1.1,16.1,0.0,2.0],[40.9,48.0,17.7,5.2,19.7,42.8,3.0],[4.6,46.4,2.1,2.1,6.2,16.2,2.0],[25.2,30.0,8.5,-1.1,3.3,76.4,1.0],[20.1,82.5,5.9,1.0,17.8,40.5,2.0],[58.6,47.5,21.0,-0.8,22.3,21.1,3.0],[14.2,29.6,7.3,-0.0,10.5,0.0,0.0],[29.2,62.8,34.2,4.6,23.2,61.6,4.0],[39.9,54.1,27.4,4.2,32.2,37.5,3.0],[9.6,21.1,1.8,0.6,8.6,1.3,0.0],[68.3,64.6,46.2,18.7,57.3,31.3,4.0],[68.4,50.4,45.2,-0.9,27.8,12.0,3.0],[71.4,65.7,41.0,2.1,60.7,66.3,4.0],[16.3,59.5,15.1,10.5,20.7,0.0,2.0],[32.8,48.5,21.2,7.6,36.6,25.4,3.0],[35.6,80.5,7.3,5.1,8.1,49.2,3.0],[53.5,45.4,17.8,3.8,31.3,19.8,4.0],[31.1,37.8,5.1,2.1,20.0,44.9,3.0],[9.2,27.7,0.0,1.2,11.8,5.7,0.0],[13.9,18.7,13.0,-2.5,11.8,23.6,0.0],[70.6,50.1,17.6,-1.1,15.3,38.7,3.0],[6.5,26.0,1.6,0.5,10.0,21.0,0.0],[55.8,32.7,8.6,4.8,25.9,22.5,3.0],[25.5,46.7,17.1,6.5,53.3,39.0,4.0],[63.9,24.1,6.7,0.4,31.1,65.1,1.0],[63.5,34.9,18.0,5.5,27.8,32.1,3.0],[18.7,56.7,6.7,13.6,0.0,22.0,2.0],[6.8,35.8,0.0,1.7,9.4,13.4,0.0],[49.3,38.8,50.3,-4.5,21.9,63.1,3.0],[55.2,69.0,42.0,8.1,7.5,0.2,3.0],[30.4,35.6,2.2,0.8,22.6,62.7,1.0],[54.2,57.3,0.0,7.9,44.5,0.0,4.0],[19.5,50.3,11.5,6.1,18.0,0.8,3.0],[71.6,32.0,36.8,3.4,11.2,33.0,3.0],[51.6,64.8,25.2,1.1,20.1,42.1,3.0],[19.1,43.3,3.0,-0.4,6.6,43.4,1.0],[20.3,40.1,25.5,-1.0,15.0,32.4,3.0],[3.4,25.1,0.0,-0.2,11.2,0.0,0.0],[19.3,47.8,13.5,4.1,22.9,50.5,3.0],[30.9,26.6,1.5,-1.3,14.8,68.4,1.0],[34.1,66.5,0.0,2.1,85.7,8.6,4.0],[42.5,73.6,3.7,3.4,13.4,0.0,2.0],[41.4,37.2,3.3,1.6,17.8,45.5,1.0],[12.7,16.4,5.6,1.7,13.7,21.5,0.0],[5.7,29.9,0.0,0.3,10.4,18.1,0.0],[7.6,28.7,1.3,0.5,11.7,16.4,0.0],[10.6,25.1,2.6,-0.0,11.0,20.8,0.0],[56.0,32.6,45.1,8.6,20.0,65.9,4.0],[40.5,29.7,0.0,0.7,6.2,73.8,1.0],[10.8,33.3,5.7,0.4,10.8,17.9,2.0],[17.3,32.5,7.2,0.4,11.2,0.0,0.0],[28.5,27.9,0.0,2.8,8.9,51.2,1.0],[21.2,19.2,4.4,0.2,13.0,12.3,0.0],[67.9,51.9,33.5,9.5,63.5,24.3,4.0],[0.0,30.9,2.2,0.2,0.5,12.6,0.0],[67.0,36.6,39.9,3.7,14.2,38.3,3.0],[71.4,26.2,41.1,2.2,67.7,68.5,4.0],[12.3,83.1,3.1,12.1,11.7,17.6,2.0],[87.8,51.4,50.4,11.2,44.8,53.3,4.0],[0.0,30.1,4.5,1.8,38.1,76.3,1.0],[50.1,45.1,14.2,7.2,15.4,37.3,3.0],[21.1,29.1,5.3,1.0,19.8,61.2,1.0],[15.1,34.6,1.2,-0.5,4.7,18.1,0.0],[49.4,48.2,21.3,1.6,18.9,25.4,3.0],[32.6,20.5,0.0,-0.0,15.0,82.0,1.0],[11.5,62.7,0.7,8.7,19.5,11.2,2.0],[39.2,33.2,4.8,0.3,36.5,78.4,1.0],[49.9,26.0,8.3,1.5,7.7,55.3,1.0],[58.6,61.9,9.2,8.4,9.1,25.2,3.0],[30.5,53.6,16.0,11.4,8.9,32.1,2.0],[42.6,33.2,11.8,6.4,2.9,27.1,3.0],[61.2,42.3,33.3,2.2,19.6,43.6,3.0],[40.8,40.9,0.0,-1.3,8.8,40.5,1.0],[5.5,32.1,0.0,-0.5,10.6,15.4,0.0],[28.7,74.0,5.8,2.2,7.1,8.0,2.0],[32.0,65.1,32.0,-1.4,29.6,53.4,3.0],[33.5,61.3,10.0,6.0,9.2,7.7,2.0],[78.3,64.5,31.2,2.4,29.2,46.3,4.0],[69.6,67.6,16.8,8.4,57.4,47.8,4.0],[19.8,66.2,6.5,3.3,16.9,0.0,2.0],[5.2,26.7,5.8,0.2,0.0,19.6,0.0],[50.5,43.1,40.6,3.4,78.0,52.2,4.0],[14.8,67.2,30.9,2.3,14.9,20.7,3.0],[17.4,63.3,20.8,12.2,0.0,28.3,2.0],[22.1,48.2,14.8,4.1,7.0,33.2,2.0],[72.1,78.0,32.8,8.6,45.5,15.2,4.0],[38.1,29.0,6.2,-0.9,24.1,31.8,1.0],[73.9,35.8,21.2,0.8,8.1,37.7,3.0],[49.5,30.0,4.0,-0.1,17.4,35.7,1.0],[9.7,21.7,5.4,-0.4,4.1,2.7,0.0],[38.5,31.4,4.5,-1.1,25.9,63.4,1.0],[40.8,28.7,8.5,-0.2,8.1,47.5,1.0],[59.0,42.6,38.2,7.7,56.7,39.1,4.0],[36.4,38.0,7.4,1.8,8.1,80.7,1.0],[61.7,54.6,34.2,11.8,43.7,62.7,4.0],[18.5,26.1,0.5,0.8,5.3,1.4,0.0],[43.3,31.7,4.6,0.1,11.4,72.7,1.0],[54.5,25.2,8.6,2.5,11.6,42.2,1.0],[17.4,16.4,0.0,2.1,16.6,52.8,1.0],[0.7,18.2,7.1,11.1,11.8,6.4,2.0],[67.6,63.3,31.3,4.9,43.5,12.0,4.0],[32.8,21.1,0.0,0.4,11.2,55.4,1.0],[59.5,25.6,5.8,-0.5,28.7,76.1,1.0],[34.2,47.9,12.3,8.8,2.2,18.0,2.0],[55.0,40.2,32.3,9.0,38.1,6.2,4.0],[14.1,85.0,6.1,4.1,19.3,19.3,2.0],[56.8,50.4,46.3,3.1,65.1,31.1,4.0],[32.2,25.6,0.0,1.9,20.0,74.6,1.0],[82.0,59.6,35.2,2.2,80.2,32.3,4.0],[37.7,61.8,41.1,2.8,55.4,41.5,4.0],[13.9,23.7,0.0,0.0,22.4,47.7,1.0],[8.7,27.1,2.7,-0.0,5.9,24.1,0.0],[28.2,83.4,0.0,7.1,9.4,0.5,2.0],[5.1,31.1,0.0,0.4,6.6,13.9,0.0],[10.0,29.5,0.0,1.2,30.8,72.3,1.0],[68.8,48.9,50.6,0.1,20.8,34.6,3.0],[6.3,30.2,2.7,0.0,9.4,18.8,0.0],[64.5,29.0,3.9,-1.8,2.3,86.6,1.0],[40.0,57.6,7.5,1.4,34.9,5.3,3.0],[27.7,82.3,12.5,3.7,11.1,29.9,2.0],[36.1,41.1,39.4,7.0,34.4,35.8,4.0],[15.2,56.1,0.0,9.2,4.7,1.6,2.0],[70.2,55.1,25.1,15.1,43.8,34.6,4.0],[35.3,40.9,23.8,3.3,23.8,34.3,3.0],[26.7,64.1,7.1,13.9,13.5,39.4,2.0],[7.2,30.5,3.3,0.4,9.4,1.9,0.0],[0.0,67.2,11.6,8.4,1.3,36.3,2.0],[4.3,27.4,0.0,-1.0,4.9,6.0,0.0],[70.6,52.9,27.0,1.5,72.9,24.2,4.0],[30.3,79.0,35.0,1.5,65.1,6.7,4.0],[47.8,16.9,1.2,-0.5,28.3,23.6,1.0],[44.6,69.6,46.4,6.5,55.5,11.3,4.0],[56.9,44.8,48.4,8.1,27.0,36.7,3.0],[43.7,23.1,0.0,1.6,15.8,51.6,1.0],[0.0,30.0,8.5,-0.2,0.0,22.8,0.0],[25.9,50.5,6.1,7.6,12.8,37.3,2.0],[57.4,37.1,5.6,1.2,12.7,69.0,1.0],[3.3,35.0,0.0,3.6,14.1,39.1,3.0],[45.1,29.0,12.4,0.5,20.0,72.1,1.0],[3.2,51.4,4.7,9.9,3.6,22.7,2.0],[19.2,37.8,2.7,1.7,31.9,48.9,1.0],[83.7,60.5,33.7,5.6,45.0,14.5,4.0],[27.9,25.1,6.8,0.3,35.1,81.6,1.0],[22.8,33.0,6.3,8.1,2.8,26.7,2.0],[33.2,52.7,18.6,8.3,13.6,41.2,2.0],[10.5,59.1,3.6,4.8,16.0,35.8,2.0],[14.3,22.4,2.9,-0.1,11.4,0.3,0.0],[91.2,50.8,34.5,6.5,64.8,61.2,4.0],[23.7,41.5,7.7,12.3,6.1,35.5,2.0],[27.1,30.1,0.0,1.1,24.6,75.9,1.0],[9.8,30.4,4.2,2.3,12.2,16.1,0.0],[83.5,49.2,7.8,7.0,19.7,59.7,4.0],[40.0,33.5,39.5,4.5,42.7,51.2,4.0],[6.8,69.1,0.0,1.8,17.4,5.4,2.0],[5.8,98.3,2.0,7.9,2.9,16.9,2.0],[8.6,13.1,1.7,1.5,9.7,11.5,0.0],[9.2,32.0,3.0,0.8,0.1,9.0,0.0],[73.9,64.0,40.2,-3.3,12.2,48.1,3.0],[33.7,84.0,16.9,10.0,4.9,4.2,2.0],[4.7,31.1,8.5,6.9,19.4,18.7,2.0],[8.6,41.0,42.1,6.3,23.6,43.2,3.0],[34.9,30.7,31.7,7.8,7.6,32.8,3.0],[60.8,69.7,26.9,8.4,75.6,58.9,4.0],[13.0,77.3,6.1,-0.3,19.6,7.7,2.0],[24.6,25.9,11.3,0.6,10.3,65.5,3.0],[94.4,78.0,44.2,-0.9,42.3,35.4,4.0],[2.4,25.4,0.0,0.4,0.0,22.5,0.0],[60.9,20.5,26.1,1.7,31.0,29.8,3.0],[44.2,23.9,11.4,0.0,16.2,84.3,1.0],[9.5,32.9,25.2,2.0,24.0,45.4,3.0],[43.3,55.1,2.4,-0.2,0.7,44.9,3.0],[19.1,17.3,6.7,-0.2,12.6,28.9,0.0],[16.5,42.9,10.7,12.8,21.3,41.3,2.0],[66.9,51.1,26.0,4.9,34.9,68.6,3.0],[29.0,19.4,7.6,-0.0,31.1,94.0,1.0],[62.0,47.9,27.6,5.2,14.1,48.8,3.0],[0.0,23.9,1.1,0.1,12.8,0.0,0.0],[19.7,37.3,5.6,11.5,12.2,21.4,2.0],[11.8,66.3,17.7,7.1,10.5,13.8,2.0],[34.9,43.9,12.6,2.3,20.3,0.0,3.0],[44.9,37.7,10.2,1.3,38.9,48.7,1.0],[9.7,13.2,7.4,1.8,0.0,6.4,0.0],[5.4,31.1,1.6,1.7,7.1,6.8,0.0],[39.8,33.2,10.9,3.9,53.2,25.0,4.0],[0.0,54.4,31.6,1.5,17.8,46.8,3.0],[17.7,42.6,6.4,14.9,14.7,13.1,2.0],[31.9,24.2,9.2,0.5,7.4,81.1,1.0],[77.8,60.2,58.0,6.5,49.5,45.3,4.0],[61.1,44.6,2.3,4.3,40.7,40.6,4.0],[51.3,44.7,37.0,5.0,72.6,34.8,4.0],[40.9,17.7,12.9,1.6,16.5,67.9,1.0],[30.4,36.4,49.1,9.1,81.6,29.9,4.0],[56.7,50.4,24.3,6.8,60.9,55.0,4.0],[9.4,21.9,6.5,-0.3,0.0,9.5,0.0],[94.9,38.6,41.3,6.5,43.0,55.8,4.0],[19.8,32.5,4.6,-0.5,8.7,7.3,0.0],[13.7,51.8,4.4,1.7,0.0,30.5,2.0],[27.5,31.2,0.0,2.9,0.8,94.3,1.0],[38.8,47.6,4.6,0.8,16.6,90.8,1.0],[9.8,65.1,16.4,5.0,12.0,23.0,2.0],[63.4,65.2,7.0,7.9,68.8,10.7,4.0],[0.0,32.9,0.0,0.1,0.2,10.2,0.0],[18.5,54.4,7.4,8.1,13.4,1.2,2.0],[21.5,57.5,0.0,9.9,3.2,0.0,2.0],[21.6,26.7,4.6,0.7,18.1,28.0,0.0],[70.1,76.0,62.0,7.1,58.4,41.7,4.0],[14.8,37.9,0.7,8.9,18.1,9.0,2.0],[8.3,57.2,0.0,9.7,11.4,2.4,2.0],[19.3,73.1,4.8,8.2,15.7,40.8,2.0],[20.5,48.8,8.5,10.6,14.9,16.7,2.0],[47.0,72.4,9.1,1.4,25.1,7.3,2.0],[32.0,44.2,44.0,2.3,18.3,21.5,3.0],[58.6,51.6,44.6,-1.4,59.7,26.5,4.0],[50.6,48.0,35.7,13.8,75.7,35.7,4.0],[13.4,30.1,1.2,0.2,2.1,9.6,0.0],[36.9,69.4,23.0,11.3,69.5,7.5,4.0],[40.4,68.4,42.8,0.5,15.4,34.6,3.0],[11.0,31.1,0.0,-1.0,4.3,12.8,0.0],[30.6,36.7,0.0,0.3,5.3,50.1,1.0],[13.8,32.3,0.0,0.2,0.2,9.8,0.0],[43.1,55.5,25.2,3.6,25.3,19.7,3.0],[41.7,49.1,25.5,9.3,53.7,64.2,4.0],[19.4,43.9,10.6,6.5,15.3,16.3,2.0],[0.2,31.9,2.2,1.2,0.0,12.7,0.0],[83.6,36.5,45.3,2.6,24.8,57.3,4.0],[32.6,36.7,53.3,2.7,10.0,18.4,3.0],[0.0,14.6,7.0,1.7,4.1,12.1,0.0],[43.9,71.5,53.2,10.6,39.6,45.4,4.0],[28.7,29.5,9.1,-0.5,15.0,40.7,1.0],[17.9,54.5,25.7,1.1,16.0,32.2,3.0],[39.8,63.1,20.4,3.2,9.7,18.9,3.0],[36.8,56.3,27.7,-1.2,3.9,44.7,3.0],[18.2,55.4,2.8,4.0,27.5,24.0,3.0],[65.7,35.0,23.4,3.2,26.9,11.4,3.0],[21.8,35.1,5.0,0.7,9.4,32.7,1.0],[50.5,15.3,10.6,5.5,3.7,46.3,2.0],[17.7,36.4,27.7,6.0,20.1,23.1,3.0],[27.9,53.8,34.4,7.1,22.4,39.5,3.0],[1.5,34.9,4.8,0.8,4.1,65.7,1.0],[36.8,48.5,17.3,4.7,11.3,22.9,3.0],[2.5,18.3,1.7,1.3,10.7,9.2,0.0],[21.8,37.9,1.5,-0.8,8.3,91.6,1.0],[7.3,28.8,3.1,0.3,12.9,16.8,0.0],[67.1,61.9,12.3,4.3,44.3,40.6,4.0],[50.6,55.1,25.3,2.0,69.6,52.8,4.0],[20.4,38.5,2.2,6.8,8.2,31.1,2.0],[68.7,56.2,39.8,8.2,38.1,43.5,4.0],[73.0,72.2,42.2,-5.6,56.5,41.9,4.0],[18.6,23.4,0.0,-1.2,16.5,9.4,0.0],[14.7,77.0,16.6,11.4,24.1,11.0,2.0],[19.9,78.7,2.3,6.7,14.1,10.0,2.0],[34.7,73.9,40.5,9.4,46.2,26.3,4.0],[44.1,21.3,14.0,5.3,17.5,58.2,3.0],[58.9,31.9,18.9,-0.2,17.7,45.7,3.0],[0.0,57.3,0.0,10.2,10.6,17.1,2.0],[34.7,47.8,51.5,6.0,17.4,0.0,3.0],[7.5,58.8,0.0,7.1,0.0,0.0,2.0],[59.1,54.2,41.2,3.7,60.2,57.1,4.0],[60.5,55.5,38.5,0.9,65.6,23.9,4.0],[0.5,52.7,0.2,7.9,14.9,20.6,2.0],[14.2,36.5,5.6,0.3,30.2,20.8,3.0],[61.2,44.9,3.5,3.7,18.7,36.4,3.0],[15.5,55.0,8.8,11.0,5.9,13.2,2.0],[16.4,60.6,7.7,9.9,10.1,8.6,2.0],[24.6,38.7,0.4,6.0,3.1,31.2,2.0],[59.0,77.2,32.7,2.2,28.5,1.8,4.0],[73.0,66.8,43.3,-3.7,22.9,37.1,4.0],[41.5,44.0,0.7,1.2,30.4,51.9,1.0],[63.3,52.0,28.1,-0.6,58.0,50.2,4.0],[1.5,24.2,0.0,-1.0,2.0,12.1,0.0],[28.1,28.9,5.6,-0.2,27.5,65.7,1.0],[38.3,25.6,7.3,0.7,29.2,70.3,1.0],[54.3,44.4,29.2,5.3,60.4,51.8,4.0],[0.8,68.6,6.4,7.3,9.9,5.3,2.0],[46.6,25.7,11.0,-0.1,7.0,49.7,1.0],[65.1,42.9,38.9,4.2,20.4,8.8,3.0],[30.5,30.3,11.8,2.0,24.9,61.0,1.0],[0.0,60.5,2.2,4.4,21.6,19.3,2.0],[46.9,82.6,5.8,7.4,25.9,62.8,4.0],[5.8,26.8,10.8,-1.4,2.7,8.8,0.0],[43.1,47.8,21.6,5.4,19.5,24.0,3.0],[20.9,77.4,28.3,8.6,42.5,30.8,4.0],[51.1,65.0,35.9,6.7,46.7,20.8,4.0],[8.8,38.9,6.9,1.7,8.4,18.0,0.0],[29.4,37.6,0.0,-0.1,24.4,68.8,1.0],[10.5,23.2,1.5,1.1,14.4,6.6,0.0],[34.4,64.0,15.1,6.7,20.5,13.9,2.0],[16.5,34.5,0.8,-0.9,10.4,22.3,0.0],[13.7,42.2,7.6,16.9,4.9,21.3,2.0],[12.9,57.5,6.0,5.8,17.3,17.3,2.0],[13.6,44.9,25.7,2.2,21.0,24.2,3.0],[88.7,42.3,58.0,3.2,66.4,17.3,4.0],[8.3,20.8,2.9,0.3,11.6,21.6,0.0],[13.4,14.8,0.0,1.5,16.1,53.0,1.0],[45.8,55.4,17.4,11.1,58.1,29.9,4.0],[37.8,68.3,29.9,8.5,83.4,25.2,4.0],[30.1,80.3,12.3,3.8,9.7,27.3,2.0],[11.9,82.1,34.1,5.8,41.9,44.7,4.0],[47.3,55.6,22.6,0.9,24.5,41.4,3.0],[47.1,20.8,4.1,1.8,13.8,53.2,1.0],[25.3,27.8,3.8,2.0,18.3,95.8,1.0],[17.1,98.9,12.1,13.7,12.7,8.4,2.0],[26.4,85.7,4.7,5.9,5.2,21.6,2.0],[67.1,55.3,27.9,6.0,54.9,52.7,4.0],[28.5,30.0,6.1,-0.8,9.7,77.7,1.0],[60.4,52.0,15.6,7.5,34.7,58.9,4.0],[6.3,50.2,8.4,7.9,12.9,42.3,2.0],[19.9,74.2,9.9,3.5,11.0,11.8,2.0],[9.8,32.5,0.9,0.8,5.0,5.8,0.0],[17.6,76.0,17.0,7.9,11.2,29.0,2.0],[12.9,56.5,5.4,4.4,8.9,29.8,2.0],[1.2,26.4,2.0,0.8,15.7,1.7,0.0],[22.3,69.0,12.6,11.9,13.9,20.3,2.0],[36.5,34.0,0.0,0.5,19.9,49.7,1.0],[94.6,65.2,21.1,-0.3,64.2,32.4,4.0],[7.1,31.3,0.3,-0.1,0.0,0.2,0.0],[33.4,20.5,21.5,1.3,27.9,27.6,3.0],[49.2,73.5,30.7,0.5,41.3,14.3,4.0],[65.7,75.6,19.6,8.2,21.5,13.6,4.0],[43.8,66.2,40.6,8.2,63.8,51.1,4.0],[32.1,36.0,13.5,9.7,25.9,0.0,2.0],[9.1,32.2,0.0,-0.5,21.2,16.1,0.0],[48.0,37.8,9.9,-2.4,31.0,47.9,1.0],[62.5,38.0,4.9,1.4,6.3,73.0,1.0],[37.2,57.3,30.5,8.6,57.7,24.0,4.0],[70.7,47.2,27.8,2.7,6.3,25.7,3.0],[16.9,39.6,4.5,1.9,5.7,21.4,0.0],[24.9,57.9,8.9,10.5,15.1,6.0,2.0],[20.6,55.6,1.7,8.2,23.4,27.7,2.0],[18.8,24.5,7.9,7.0,11.4,6.7,2.0],[3.2,43.1,7.1,-1.9,19.2,54.2,1.0],[30.8,28.1,3.4,-0.7,3.4,48.5,1.0],[23.4,61.5,10.8,4.5,9.4,12.2,2.0],[61.2,101.9,11.4,10.1,39.3,31.5,4.0],[46.7,50.4,48.2,2.7,36.6,59.3,4.0],[12.7,22.7,32.4,-0.5,4.6,53.5,3.0],[8.6,27.3,0.0,-1.1,4.2,15.8,0.0],[25.5,22.7,1.8,0.6,30.9,98.8,1.0],[27.2,54.6,11.5,-1.4,27.0,31.6,2.0],[62.3,67.3,36.4,5.5,55.9,41.5,4.0],[63.3,21.3,13.0,3.9,28.5,44.6,1.0],[43.5,35.0,28.0,4.6,15.1,51.7,3.0],[50.4,43.5,26.3,15.0,21.3,21.6,3.0],[25.1,25.8,1.9,1.0,26.3,77.6,1.0],[5.9,24.9,3.4,0.3,5.2,22.9,0.0],[37.5,32.5,9.4,-0.9,10.4,63.4,1.0],[18.9,61.1,7.3,6.6,17.0,9.3,2.0],[34.8,79.1,11.6,10.6,11.5,26.4,2.0],[38.1,30.5,8.6,1.2,11.4,39.0,1.0],[39.6,29.5,3.1,2.7,22.3,84.9,1.0],[17.3,51.0,8.2,3.7,15.4,34.5,2.0],[12.7,38.3,0.0,0.4,8.0,17.3,0.0],[10.0,18.3,0.9,-0.8,0.0,12.2,0.0],[53.6,45.9,52.0,6.8,19.8,32.4,3.0],[1.7,64.1,6.3,5.6,9.2,64.0,2.0],[5.7,27.4,0.0,-0.6,10.1,24.2,0.0],[58.5,88.8,47.6,16.4,48.0,49.1,4.0],[82.6,29.9,10.5,2.3,16.6,31.4,3.0],[51.7,14.8,44.7,5.9,20.3,51.7,3.0],[13.6,24.6,8.3,0.3,10.9,6.3,0.0],[21.8,73.5,13.3,3.4,7.4,1.3,2.0],[19.5,32.8,2.3,0.5,2.1,35.0,1.0],[48.2,33.1,6.1,1.4,25.8,52.0,1.0],[22.1,56.6,8.7,4.2,0.0,31.5,2.0],[11.5,33.9,0.4,0.1,13.9,15.4,0.0],[0.0,85.0,9.7,8.6,11.7,43.7,2.0],[55.8,58.9,31.1,-0.7,39.4,39.5,4.0],[55.8,85.2,46.8,3.0,42.7,25.8,4.0],[68.0,70.6,38.2,7.8,58.3,9.8,4.0],[19.3,43.9,19.4,10.1,28.2,5.4,4.0],[36.6,36.4,7.0,1.4,24.0,67.7,1.0],[35.4,64.3,13.9,11.1,23.3,7.5,2.0],[11.6,34.7,0.0,1.3,14.0,17.4,0.0],[7.0,32.5,0.2,0.4,8.5,8.0,0.0],[48.3,53.3,11.5,8.9,58.3,0.0,4.0],[96.9,55.5,48.8,9.1,73.3,36.9,4.0],[17.8,29.1,0.0,2.4,10.7,75.2,1.0],[30.7,43.2,0.6,-2.2,12.8,37.8,3.0],[14.6,25.1,7.9,2.0,8.7,5.5,0.0],[6.8,33.6,1.5,2.4,19.3,12.9,0.0],[49.8,56.3,9.2,1.0,50.1,16.5,4.0],[5.5,80.5,2.4,7.0,33.3,15.7,2.0],[9.1,23.1,2.1,1.1,0.0,21.3,0.0],[25.6,50.1,13.5,3.6,0.0,4.6,2.0],[3.2,15.1,4.0,1.7,3.6,22.8,0.0],[33.5,47.4,9.9,-2.5,17.1,79.1,1.0],[51.0,80.8,42.3,9.2,71.2,49.9,4.0],[53.1,39.5,39.5,-2.8,28.2,44.8,3.0],[31.1,38.8,9.5,1.5,11.0,19.4,2.0],[0.0,88.5,0.0,5.9,10.9,36.8,2.0],[40.8,43.5,40.8,6.6,51.7,26.6,4.0],[30.1,47.6,23.8,6.8,10.6,32.8,3.0],[43.9,35.8,27.9,14.3,35.5,58.0,4.0],[12.8,37.6,9.7,1.7,8.4,4.6,0.0],[15.0,32.4,36.5,7.2,10.7,17.5,3.0],[0.0,11.6,6.3,0.5,6.2,20.9,0.0],[10.3,21.1,1.2,0.7,10.0,8.9,0.0],[21.6,82.3,6.8,11.7,8.3,0.0,2.0],[5.7,24.9,2.3,0.6,7.9,8.5,0.0],[5.0,15.6,0.0,1.3,8.4,0.0,0.0],[53.4,63.0,43.0,1.9,45.3,60.2,4.0],[16.8,34.0,2.0,0.7,27.1,93.0,1.0],[33.9,32.1,42.1,10.1,26.3,43.8,3.0],[36.3,32.8,25.8,4.2,20.8,24.1,3.0],[51.5,59.6,51.5,13.7,53.1,18.2,4.0],[20.5,24.2,0.0,-0.6,11.5,46.5,1.0],[46.1,45.8,20.5,4.4,21.4,53.6,3.0],[15.9,46.6,4.4,3.9,18.8,21.1,2.0],[28.5,38.5,8.2,2.8,22.7,82.5,1.0],[5.0,34.9,5.0,0.5,7.8,10.6,0.0],[74.7,57.3,25.4,3.6,41.1,71.5,4.0],[33.0,43.2,33.4,3.1,16.3,42.8,3.0],[50.9,43.2,5.6,-0.2,30.7,90.5,1.0],[26.9,39.6,4.6,1.5,23.2,76.2,1.0],[67.8,55.0,42.3,4.5,28.8,18.2,3.0],[62.6,34.8,3.0,-0.2,24.5,66.5,1.0],[38.2,34.6,3.3,-0.2,26.7,54.6,1.0],[15.5,60.0,0.2,7.5,0.0,17.7,2.0],[73.3,53.9,53.2,0.9,39.9,22.3,4.0],[5.2,25.2,0.0,1.7,2.4,0.0,0.0],[57.7,43.0,37.0,6.7,24.3,12.0,3.0],[13.6,63.7,1.1,5.5,6.1,0.0,2.0],[23.6,68.7,11.3,4.7,10.8,8.6,2.0],[30.8,33.1,6.0,-0.2,34.3,71.8,1.0],[52.1,21.9,4.9,1.7,14.6,63.5,1.0],[79.6,82.7,61.1,4.7,90.5,33.9,4.0],[43.1,50.8,16.0,9.5,38.1,15.1,4.0],[0.0,21.4,4.9,2.9,9.5,19.9,0.0],[6.1,44.0,0.0,1.7,8.1,40.3,2.0],[33.2,37.0,3.7,1.3,20.0,59.8,1.0],[49.2,57.0,18.0,2.8,58.2,3.5,4.0],[13.0,28.6,1.7,-1.9,24.3,38.3,1.0],[22.9,30.9,39.0,6.3,11.2,4.7,3.0],[72.4,80.6,8.4,8.8,72.6,56.2,4.0],[7.2,21.0,4.5,0.1,12.0,0.0,0.0],[27.2,37.3,10.4,2.6,20.0,49.1,3.0],[42.9,34.0,2.3,1.6,5.3,55.2,1.0],[1.8,27.1,7.2,-0.2,11.1,21.1,0.0],[52.9,62.3,22.1,-3.8,19.1,0.0,3.0],[10.4,25.3,3.6,1.4,9.5,66.7,1.0],[73.1,62.4,56.9,7.4,43.5,30.2,4.0],[38.1,45.3,18.0,2.2,15.5,41.0,3.0],[5.2,26.4,5.1,0.0,5.5,0.0,0.0],[75.4,26.2,8.2,0.6,6.9,100.0,1.0],[76.3,34.6,21.6,1.1,11.3,0.0,3.0],[14.3,38.9,6.7,-0.9,16.8,22.0,0.0],[35.7,28.5,6.7,-0.7,23.7,85.6,1.0],[30.2,30.2,1.1,1.3,27.0,40.0,1.0],[19.3,42.9,38.5,3.6,18.4,50.6,3.0],[12.4,15.0,4.0,0.6,12.1,18.1,0.0],[42.6,51.5,3.6,7.9,9.8,24.8,2.0],[54.8,48.2,44.4,7.3,28.1,29.5,3.0],[31.0,53.4,0.4,7.5,12.7,30.9,2.0],[62.9,40.4,64.3,6.2,4.9,23.0,3.0],[0.0,39.3,7.8,10.9,25.8,19.3,2.0],[63.0,67.3,5.3,1.9,50.2,28.8,4.0],[81.8,42.2,12.6,1.7,3.5,78.1,1.0],[28.0,52.6,16.2,6.6,11.1,13.5,2.0],[0.2,22.7,5.1,1.1,6.5,10.5,0.0],[31.9,23.7,4.2,-0.2,15.7,30.1,1.0],[71.8,76.4,47.9,7.7,49.8,55.9,4.0],[4.0,21.4,0.8,-1.8,6.7,8.4,0.0],[69.5,66.5,52.5,7.1,21.4,26.3,3.0],[32.7,50.1,6.3,-0.1,23.6,62.2,1.0],[75.6,62.0,18.5,1.6,29.4,56.3,4.0],[13.1,82.8,3.7,5.5,5.9,28.4,2.0],[40.7,49.8,58.8,-2.8,63.3,24.7,4.0],[20.4,72.9,3.3,7.6,6.2,42.6,2.0],[30.7,39.6,31.5,-0.0,5.1,30.8,3.0],[13.7,31.7,0.3,0.1,21.7,1.7,0.0],[48.1,37.6,1.4,0.4,27.4,50.6,1.0],[36.5,37.1,13.5,-0.3,14.0,39.2,3.0],[12.1,44.5,14.0,12.4,10.2,26.6,2.0],[10.4,58.9,10.0,-1.5,27.3,2.7,2.0],[10.3,51.1,6.5,12.7,5.8,29.8,2.0],[10.6,58.7,1.8,10.3,17.1,14.4,2.0],[14.1,24.9,9.0,1.6,10.2,57.1,1.0],[37.3,57.9,26.4,6.4,25.6,9.5,4.0],[14.2,75.7,5.5,3.3,0.2,35.1,2.0],[5.9,27.4,0.0,-1.5,4.0,30.8,0.0],[5.8,18.4,2.6,0.3,11.5,0.0,0.0],[17.8,22.2,7.4,-0.2,5.8,25.4,0.0],[5.9,25.1,9.2,1.1,5.6,13.7,0.0],[33.6,31.8,10.7,4.8,17.7,10.1,3.0],[8.1,43.2,0.8,5.5,28.2,30.6,3.0],[58.2,46.2,27.1,6.0,2.7,26.2,3.0],[15.7,78.3,6.5,9.4,15.4,17.4,2.0],[43.0,44.3,37.7,-0.5,43.5,31.8,4.0],[36.2,33.2,3.7,-2.0,14.4,34.2,1.0],[42.5,41.6,6.7,-1.0,18.6,100.0,1.0],[27.5,54.3,11.0,10.5,18.3,0.0,2.0],[17.6,28.3,5.3,0.7,6.1,14.9,0.0],[45.9,70.4,52.8,-1.1,46.6,51.9,4.0],[1.0,28.2,5.5,-1.1,9.8,0.0,0.0],[19.0,58.7,3.6,19.3,12.1,1.3,2.0],[3.5,16.9,4.7,-0.7,18.0,2.3,0.0],[0.0,26.5,4.4,5.4,6.5,1.6,3.0],[46.9,33.3,5.6,0.2,12.8,52.7,1.0],[25.3,56.0,8.5,5.6,13.2,18.2,2.0],[56.7,48.2,35.2,8.9,40.0,30.2,4.0],[13.7,16.0,5.3,1.1,1.1,15.9,0.0],[61.2,68.8,33.3,2.1,89.7,30.7,4.0],[14.8,24.0,5.6,1.8,10.3,4.7,0.0],[61.7,58.1,28.7,5.8,65.3,23.7,4.0],[0.0,30.3,7.2,-0.6,10.4,4.3,0.0],[86.4,66.2,31.9,12.3,46.7,30.5,4.0],[0.0,24.8,4.4,0.4,6.4,11.4,0.0],[15.2,17.5,8.5,1.4,9.5,21.2,0.0],[39.8,31.1,2.7,0.7,1.4,69.2,1.0],[67.0,73.2,7.7,-1.9,56.4,33.9,4.0],[50.0,30.9,7.1,-0.2,34.6,75.5,1.0],[34.6,36.8,0.0,0.9,16.9,71.6,1.0],[5.5,33.1,4.0,-1.9,17.2,20.4,0.0],[21.6,48.8,7.5,3.1,18.4,12.3,2.0],[8.9,56.1,5.9,7.4,28.6,6.6,2.0],[9.2,44.4,5.6,12.8,16.3,16.7,2.0],[82.5,55.8,23.8,2.2,35.4,34.4,4.0],[9.8,30.0,7.0,0.7,9.2,13.6,0.0],[30.7,33.5,5.3,2.8,27.3,91.9,1.0],[29.7,26.0,0.6,-0.7,6.7,60.1,1.0],[13.7,34.2,1.0,10.3,8.4,29.4,2.0],[18.0,51.4,8.3,2.7,15.4,18.7,2.0],[61.9,44.5,33.1,4.5,31.8,38.5,3.0],[31.5,57.4,18.9,3.5,24.3,61.8,3.0],[66.0,25.3,2.9,-0.5,4.3,36.3,1.0],[64.7,26.2,19.1,2.6,22.5,41.1,3.0],[40.8,61.4,28.8,10.9,38.7,27.7,4.0],[85.2,59.6,58.2,4.1,27.8,54.3,4.0],[6.7,25.5,0.5,1.3,15.3,10.3,0.0],[51.2,82.0,32.3,-4.4,48.5,0.0,4.0],[37.0,19.2,5.0,2.8,17.5,57.3,1.0],[39.2,60.3,49.1,2.3,50.0,43.5,4.0],[73.3,54.4,26.8,2.1,30.2,28.0,3.0],[68.3,65.0,23.0,5.1,76.2,54.4,4.0],[13.5,36.7,6.8,0.3,14.1,25.2,0.0],[35.9,38.9,6.3,0.2,22.4,67.3,1.0],[3.6,23.1,5.4,-0.2,6.3,8.6,0.0],[47.3,56.6,34.7,4.9,26.4,9.2,3.0],[27.4,40.6,11.6,5.4,14.1,6.6,2.0],[7.2,34.6,0.0,0.5,1.9,11.9,0.0],[29.8,21.3,7.6,2.8,16.1,60.0,1.0],[45.0,26.2,13.3,-0.3,23.3,63.4,1.0],[10.4,57.6,9.3,12.0,4.4,6.8,2.0],[43.7,60.6,21.4,-1.1,18.9,34.0,3.0],[20.4,35.2,0.0,0.4,35.8,88.9,1.0],[51.4,34.7,5.0,-0.9,6.9,55.7,1.0],[39.0,38.9,3.0,1.2,2.1,75.6,1.0],[52.1,66.7,15.7,4.0,34.3,25.5,4.0],[14.0,26.6,3.4,-0.4,11.2,14.2,0.0],[69.7,61.9,52.4,4.6,20.2,3.8,3.0],[30.7,55.1,25.6,-2.6,36.3,19.0,3.0],[10.5,62.9,0.3,-1.3,14.5,18.8,2.0],[0.0,90.8,0.0,4.5,23.6,19.7,2.0],[22.0,69.8,4.0,5.8,10.2,24.8,2.0],[56.9,57.4,30.7,4.2,16.4,35.7,3.0],[52.9,43.2,33.1,-0.7,14.6,21.1,3.0],[2.4,23.5,2.3,-0.2,14.8,13.5,0.0],[16.0,26.0,5.0,2.1,16.3,54.8,1.0],[23.0,77.5,15.9,5.2,13.3,0.0,2.0],[12.9,82.4,1.9,7.0,17.8,15.5,2.0],[26.5,61.9,11.0,5.7,53.0,32.5,4.0],[48.6,29.8,0.0,-2.1,31.4,94.6,1.0],[29.7,40.8,15.8,0.8,20.3,30.9,3.0],[47.8,38.6,28.5,2.9,25.6,34.8,3.0],[55.3,29.4,5.9,0.4,20.0,71.7,1.0],[15.8,26.0,6.4,1.1,18.4,11.8,0.0],[19.3,27.8,21.9,-3.0,0.4,55.5,3.0],[8.2,66.4,6.2,7.3,21.3,9.5,2.0],[30.3,46.2,9.5,1.6,17.1,55.5,1.0],[39.6,60.8,5.1,2.0,34.5,58.8,3.0],[46.2,66.4,42.7,12.5,30.6,19.1,4.0],[56.2,99.9,27.9,7.4,25.0,49.3,4.0],[74.6,63.3,20.3,3.0,26.3,50.0,4.0],[42.9,32.6,13.6,2.4,27.0,40.3,3.0],[64.7,54.8,31.6,10.3,6.5,34.9,4.0],[67.6,23.6,3.7,0.2,23.6,51.1,1.0],[18.3,37.1,3.7,-0.9,23.1,74.2,1.0],[70.3,68.8,51.3,8.7,30.4,6.2,4.0],[71.7,37.3,33.8,7.0,36.0,8.7,3.0],[71.6,26.1,61.0,3.8,21.6,41.6,3.0],[26.5,46.8,6.6,1.0,3.9,19.2,2.0],[69.9,67.5,31.3,2.3,12.3,10.8,3.0],[70.4,53.1,42.1,8.9,76.0,11.7,4.0],[62.2,61.8,31.7,5.8,35.9,60.5,4.0],[22.1,26.8,3.5,0.1,11.1,62.1,1.0],[70.3,28.0,33.9,2.9,33.3,23.2,3.0],[100.0,48.7,43.2,2.2,70.9,0.0,4.0],[11.9,21.4,0.0,0.2,23.3,62.0,1.0],[22.5,35.1,5.8,3.2,30.2,77.0,1.0],[41.8,59.9,7.1,4.4,56.3,26.5,4.0],[50.3,55.1,48.2,3.5,27.2,4.1,3.0],[3.3,29.9,4.4,-0.0,0.0,31.1,0.0],[83.0,32.8,1.5,1.8,37.4,67.3,1.0],[21.9,31.6,8.6,7.3,13.4,21.3,2.0],[0.0,33.7,0.0,0.3,14.0,14.7,0.0],[0.0,31.1,21.2,1.6,10.9,37.9,3.0],[8.1,86.4,14.0,12.8,25.5,10.8,2.0],[45.4,50.8,6.8,1.5,82.6,36.6,4.0],[62.0,65.8,49.8,0.6,32.2,52.5,4.0],[23.3,17.7,1.4,0.9,9.7,51.9,1.0],[66.9,76.3,28.0,7.5,71.0,41.6,4.0],[7.6,52.0,11.4,9.2,20.1,28.0,3.0],[27.7,80.5,8.5,3.4,5.7,9.8,2.0],[8.5,26.9,0.3,1.3,11.0,10.0,0.0],[11.9,86.6,10.5,8.8,15.1,9.4,2.0],[43.5,43.8,5.6,1.6,20.3,59.5,1.0],[21.0,29.3,0.0,0.9,9.8,9.8,0.0],[26.8,62.2,14.1,8.1,23.5,32.6,2.0],[37.8,47.4,26.0,1.5,29.4,18.4,3.0],[45.7,36.1,9.4,-0.4,0.0,50.8,1.0],[16.8,27.9,2.4,0.4,3.3,1.4,0.0],[20.0,27.0,0.0,0.0,27.7,73.6,1.0],[20.9,29.9,0.0,-0.4,44.1,55.4,1.0],[59.4,33.7,24.0,-1.7,68.1,18.9,4.0],[7.4,47.4,0.6,5.7,3.0,23.4,2.0],[63.8,49.5,16.7,4.8,56.9,37.5,4.0],[76.4,36.1,19.6,3.9,34.8,0.0,3.0],[0.0,87.3,4.1,5.0,4.1,23.2,2.0],[3.5,27.4,0.0,-1.2,9.9,6.2,0.0],[10.0,51.4,17.6,9.7,0.0,13.3,2.0],[46.5,32.5,4.1,1.2,12.6,58.8,1.0],[55.1,10.0,47.1,0.8,17.9,32.3,3.0],[22.8,52.5,23.4,3.7,30.7,34.9,3.0],[0.0,68.0,16.4,8.6,6.3,24.5,2.0],[61.5,29.1,13.3,2.5,34.6,69.0,4.0],[22.4,37.6,21.4,6.1,31.5,27.2,3.0],[8.9,24.0,0.0,0.7,14.7,18.4,0.0],[11.8,24.2,2.3,0.1,2.2,12.4,0.0],[32.8,29.4,41.6,4.3,17.6,47.1,4.0],[9.8,25.2,0.0,-1.0,12.8,31.3,0.0],[27.5,42.0,1.0,4.1,29.4,39.2,3.0],[24.4,58.8,32.0,8.8,22.3,28.1,3.0],[61.2,53.7,19.2,5.9,33.2,21.5,3.0],[39.3,41.0,2.8,-0.7,18.9,0.0,3.0],[32.6,26.5,2.9,0.6,24.8,81.0,1.0],[28.6,25.2,9.0,-0.4,42.9,50.7,1.0],[53.1,38.3,4.9,1.3,26.5,46.3,1.0],[60.1,43.0,10.7,14.4,34.2,0.0,4.0],[0.0,37.3,4.6,0.7,4.0,10.4,0.0],[39.9,45.4,11.8,5.7,33.4,3.4,3.0],[29.1,61.7,6.8,3.3,16.0,0.0,2.0],[10.6,34.1,3.3,-0.3,0.2,15.2,0.0],[11.4,21.6,3.8,1.7,4.1,23.2,0.0],[13.2,64.1,8.7,6.3,14.3,25.4,2.0],[19.8,38.4,18.2,1.7,30.0,39.9,3.0],[38.0,67.7,23.5,12.8,70.5,54.4,4.0],[49.8,36.8,11.6,1.0,16.3,92.8,1.0],[15.4,54.2,10.2,8.6,16.3,41.9,2.0],[16.6,55.7,4.2,6.0,15.5,20.2,2.0],[83.6,47.1,16.3,5.2,20.0,58.2,4.0],[0.0,65.0,4.4,1.4,9.9,21.4,2.0],[2.5,31.4,0.8,0.0,1.2,0.0,0.0],[36.7,47.2,0.5,0.2,19.0,95.2,1.0],[10.7,26.3,6.6,-0.1,4.7,11.1,0.0],[10.0,21.2,5.6,0.3,3.6,20.0,0.0],[13.6,33.7,3.1,0.3,8.1,13.9,0.0],[15.1,30.3,2.9,-0.2,13.3,5.9,0.0],[38.7,37.0,34.7,9.8,41.8,26.2,4.0],[7.7,35.3,2.3,0.8,6.9,12.6,0.0],[4.0,78.9,4.6,5.6,7.8,6.1,2.0],[31.6,36.9,2.6,0.3,0.0,18.4,1.0],[39.8,17.3,1.0,2.0,21.9,53.7,1.0],[69.0,43.6,42.2,3.3,40.0,39.1,4.0],[7.7,61.5,1.0,8.9,16.9,12.3,2.0],[4.4,69.7,0.0,15.7,7.2,16.2,2.0],[31.8,50.7,39.4,6.9,9.1,44.4,3.0],[4.5,47.9,6.9,8.9,4.4,20.3,2.0],[15.1,24.4,3.9,1.7,7.6,60.0,1.0],[68.5,30.3,23.8,2.0,16.9,49.7,3.0],[76.6,42.9,32.8,4.5,58.4,47.2,4.0],[24.4,53.9,0.1,8.0,4.6,0.0,2.0],[20.5,66.8,11.7,8.8,0.0,37.5,2.0],[83.2,57.4,47.1,7.0,41.3,26.9,4.0],[7.8,72.2,17.3,9.8,10.6,15.2,2.0],[73.7,71.5,59.8,11.0,10.8,30.8,4.0],[57.0,48.6,49.8,1.0,16.3,40.1,3.0],[20.7,50.6,1.0,-1.0,33.5,87.8,1.0],[24.4,56.8,18.1,5.7,22.9,14.2,2.0],[92.5,61.1,30.9,10.1,38.5,39.6,4.0],[57.2,16.0,42.6,0.9,22.8,21.3,3.0],[12.7,29.4,0.0,0.7,4.1,45.0,1.0],[36.9,35.4,42.0,-2.5,14.2,44.2,3.0],[69.8,58.2,46.0,3.0,64.3,34.2,4.0],[45.9,57.6,28.8,8.6,57.7,44.3,4.0],[53.8,56.3,54.4,7.3,45.4,17.4,4.0],[42.9,53.8,21.0,12.9,18.2,7.1,2.0],[79.7,37.9,35.0,10.0,70.7,49.1,4.0],[28.3,28.5,4.8,1.1,33.0,55.9,1.0],[16.4,16.9,0.0,-1.7,33.4,98.0,1.0],[50.6,30.8,3.1,1.4,14.5,100.0,1.0],[6.5,31.8,0.0,0.4,3.3,0.0,0.0],[19.0,45.8,24.6,5.4,20.4,23.1,3.0],[48.8,64.8,21.6,8.7,24.7,67.2,4.0],[6.4,24.9,0.5,0.2,11.2,20.3,0.0],[84.0,22.3,12.7,-1.1,25.9,66.4,1.0],[21.9,37.0,2.2,1.3,14.1,33.4,1.0],[59.1,61.4,13.5,2.4,61.8,66.0,4.0],[31.5,50.5,6.1,4.4,15.5,24.5,2.0],[45.7,19.9,8.6,1.7,14.6,67.1,1.0],[59.9,53.9,21.3,5.4,60.2,10.1,4.0],[55.1,66.4,58.4,5.0,34.0,35.8,4.0],[63.6,76.7,25.1,2.5,22.8,18.4,4.0],[14.1,27.5,0.0,2.5,6.5,0.0,0.0],[7.6,31.9,0.5,2.9,16.0,0.0,2.0],[63.4,64.2,28.5,5.4,32.4,51.3,4.0],[13.6,52.0,8.7,4.9,1.9,16.7,2.0],[9.4,30.6,2.8,-1.1,3.8,15.5,0.0],[8.4,33.8,2.0,0.3,8.4,1.4,0.0],[41.5,75.3,9.9,2.7,20.6,32.7,4.0],[10.1,17.5,4.7,1.1,5.5,28.3,0.0],[45.4,27.9,7.1,0.9,12.0,66.1,1.0],[39.4,40.1,36.6,1.6,26.2,34.3,3.0],[46.8,45.2,36.9,0.1,3.4,9.2,3.0],[52.0,29.0,3.3,-2.1,15.9,74.0,1.0],[67.5,43.9,12.1,3.9,41.0,43.1,3.0],[30.5,53.6,16.1,6.4,12.5,0.0,2.0],[17.1,50.9,0.0,6.1,11.2,27.8,2.0],[12.3,52.3,4.1,4.2,23.3,61.4,2.0],[3.5,25.6,0.3,2.0,8.1,3.7,0.0],[35.2,28.3,10.1,8.5,0.0,40.2,3.0],[23.5,42.8,6.4,2.1,25.9,50.2,1.0],[12.4,17.2,3.2,1.1,8.6,25.5,0.0],[36.3,79.1,6.7,7.1,7.7,36.6,2.0],[11.8,21.9,3.0,1.5,6.7,36.2,0.0],[5.0,19.8,3.0,-1.4,10.5,21.1,0.0],[29.0,69.5,8.0,12.3,8.8,31.5,2.0],[28.1,30.6,4.1,0.8,15.1,73.4,1.0],[5.4,17.2,1.8,0.7,0.4,12.1,0.0],[9.3,56.6,16.9,-1.8,34.4,27.9,3.0],[31.5,26.1,11.2,2.2,30.7,70.5,1.0],[55.6,42.0,26.6,7.5,2.2,0.0,3.0],[44.4,79.0,54.2,15.1,53.3,26.1,4.0],[5.7,40.2,0.0,0.8,0.0,8.5,0.0],[11.0,28.7,8.7,0.0,19.1,6.2,0.0],[63.5,51.8,21.5,6.5,33.6,35.3,4.0],[60.9,57.7,52.0,3.4,69.5,0.0,4.0],[62.2,39.0,23.9,1.9,28.3,5.4,3.0],[4.2,17.5,2.9,-0.3,18.5,14.7,0.0],[21.0,34.7,4.5,-1.2,16.3,74.3,1.0],[9.3,33.0,1.8,-0.4,0.0,12.6,0.0],[17.0,70.7,7.6,5.1,5.4,19.0,2.0],[54.9,46.6,5.8,6.6,23.2,10.2,3.0],[17.3,52.0,7.6,14.3,17.6,44.9,2.0],[61.9,55.9,39.1,5.1,30.2,44.9,3.0],[70.8,73.2,35.5,7.3,56.6,46.8,4.0],[28.5,18.8,0.0,-0.2,19.3,78.4,1.0],[24.5,16.8,1.5,-0.7,5.0,53.7,1.0],[71.4,53.0,37.3,8.4,35.0,16.1,4.0],[64.6,55.9,41.5,3.9,3.4,62.3,3.0],[45.7,43.9,16.4,-1.3,20.4,17.8,3.0],[9.0,26.7,0.3,0.7,3.2,12.7,0.0],[60.1,49.2,34.3,-1.2,43.4,45.3,4.0],[65.1,43.4,14.5,3.5,38.0,21.9,4.0],[22.3,50.8,2.8,9.2,13.5,5.8,2.0],[14.0,58.3,3.7,7.7,11.1,17.5,2.0],[3.6,63.8,13.7,10.5,14.1,0.0,2.0],[9.5,20.1,2.1,-1.3,2.6,12.9,0.0],[19.7,65.9,15.9,8.2,10.3,0.0,2.0],[38.5,54.7,11.5,1.1,22.9,25.4,3.0],[0.0,68.9,8.3,7.0,17.3,22.1,2.0],[67.7,26.6,25.7,5.7,39.2,6.1,3.0],[11.0,31.6,1.7,1.4,10.6,31.6,0.0],[29.1,39.5,1.3,0.4,11.7,79.1,1.0],[17.0,31.3,6.2,-0.7,15.2,19.2,0.0],[38.2,39.2,1.2,0.6,16.4,53.1,1.0],[60.0,47.4,4.7,3.1,17.0,18.9,3.0],[35.0,20.4,8.5,-0.5,15.8,72.1,1.0],[6.2,65.5,5.6,9.4,4.8,25.3,2.0],[46.5,34.8,27.7,4.4,21.2,34.9,3.0],[70.0,31.1,8.6,1.2,11.8,75.1,1.0],[7.6,29.0,3.5,-0.2,8.2,13.9,0.0],[63.9,47.8,32.7,5.7,13.9,25.7,3.0],[56.0,47.3,57.1,9.1,34.4,55.4,4.0],[25.7,56.1,31.4,3.3,50.7,49.4,4.0],[8.6,77.8,11.3,5.0,8.0,32.0,2.0],[41.7,17.7,6.9,1.2,8.5,47.6,1.0],[51.1,22.9,51.6,8.0,48.5,42.3,4.0],[33.9,30.3,7.6,0.6,24.9,55.8,1.0],[84.8,74.4,21.8,8.7,50.7,17.9,4.0],[85.0,53.6,59.4,7.6,73.4,5.4,4.0],[6.1,88.2,2.7,10.5,0.0,19.8,2.0],[63.1,52.3,29.1,2.0,13.1,18.3,3.0],[0.0,33.0,4.0,0.3,10.5,0.0,0.0],[22.4,27.1,0.0,1.6,17.6,57.1,1.0],[22.4,46.8,21.0,2.5,11.3,16.1,3.0],[7.1,25.4,7.4,-0.5,8.9,16.1,0.0],[64.8,21.2,27.7,1.0,29.1,30.4,3.0],[50.7,29.3,6.1,0.8,21.6,44.8,1.0],[61.8,85.8,42.7,1.1,55.3,67.7,4.0],[54.1,68.3,0.6,8.4,33.1,43.9,4.0],[1.5,66.5,3.3,-1.3,13.6,29.8,2.0],[10.4,28.0,3.6,-1.4,4.0,0.0,0.0],[27.7,56.5,57.5,6.6,67.6,38.9,4.0],[4.8,39.0,1.8,-0.3,11.4,3.6,0.0],[0.0,24.4,1.8,1.8,10.8,0.0,0.0],[74.3,73.8,31.3,-2.4,42.0,8.7,4.0],[1.5,29.3,6.8,-0.7,9.7,19.6,0.0],[15.2,26.4,2.3,0.9,3.4,15.3,0.0],[83.2,46.3,42.8,0.0,0.0,46.0,3.0],[17.6,19.1,6.0,2.3,1.8,6.4,0.0],[9.9,75.2,0.0,7.2,0.0,10.2,2.0],[41.9,50.7,30.2,4.5,24.2,16.1,3.0],[22.2,61.1,6.6,12.6,4.5,32.7,2.0],[14.5,47.4,32.2,6.4,6.6,18.6,3.0],[44.7,36.5,5.0,-0.1,10.7,50.3,1.0],[36.8,41.3,0.4,11.4,61.3,28.0,4.0],[53.8,42.5,20.1,5.8,49.0,25.8,4.0],[12.9,29.8,6.3,0.1,10.9,15.4,0.0],[59.3,26.1,28.8,-0.3,28.3,34.7,3.0],[2.9,28.2,3.0,0.9,10.1,15.6,0.0],[49.3,29.6,0.2,0.8,24.8,50.9,1.0],[6.4,80.7,0.0,3.7,7.8,19.0,2.0],[33.6,33.6,11.8,-1.3,22.6,49.8,1.0],[29.0,27.3,1.7,-0.3,21.5,43.2,1.0],[27.8,28.8,8.1,0.1,7.9,53.7,1.0],[14.6,19.4,3.0,0.0,8.4,6.3,0.0],[8.7,26.4,1.3,0.8,7.2,1.1,0.0],[63.1,76.5,17.0,3.1,59.5,69.5,4.0],[11.7,36.6,8.1,-1.4,12.7,0.0,0.0],[85.2,56.0,50.2,4.6,58.5,12.2,4.0],[52.5,75.9,48.1,8.0,46.2,9.0,4.0],[41.9,76.8,18.1,6.4,53.8,60.0,4.0],[22.7,25.6,0.0,1.1,28.2,47.4,1.0],[24.3,29.9,7.8,7.5,6.1,28.1,2.0],[30.8,31.2,7.3,1.0,26.9,77.2,1.0],[8.3,34.1,0.0,3.1,28.6,53.9,1.0],[12.8,26.1,2.4,1.1,14.5,8.0,0.0],[41.7,28.8,3.9,1.6,19.6,34.2,1.0],[9.3,65.7,5.8,-1.5,8.6,7.2,2.0],[34.6,37.5,22.2,1.9,28.7,18.8,3.0],[93.1,60.3,41.0,3.4,89.9,48.6,4.0],[19.4,61.0,6.7,8.9,4.3,4.3,2.0],[3.0,35.3,11.6,5.1,19.6,24.7,2.0],[27.2,34.8,3.4,0.3,28.3,43.1,1.0],[73.8,76.2,30.8,9.9,67.3,4.1,4.0],[59.1,23.9,43.6,-0.8,33.3,36.9,3.0],[50.7,28.3,2.3,-1.3,25.6,23.5,1.0],[47.6,32.8,12.2,0.2,23.5,19.1,3.0],[0.0,32.4,0.0,1.9,4.5,1.6,0.0],[19.3,19.1,0.0,0.4,6.0,0.0,0.0],[77.6,40.3,40.0,2.9,36.9,31.2,4.0],[33.3,40.4,35.7,2.6,0.0,7.1,3.0],[9.1,25.8,6.9,-1.2,6.0,13.5,0.0],[18.4,54.2,0.9,6.7,17.7,40.2,2.0],[82.8,73.1,31.3,5.5,57.1,36.5,4.0],[40.1,21.2,15.1,3.3,8.9,87.6,1.0],[9.8,27.7,12.8,1.8,11.0,18.7,0.0],[64.7,21.7,1.2,-0.4,18.9,62.7,1.0],[10.0,29.3,0.0,0.8,10.0,0.0,0.0],[55.5,59.3,32.1,2.7,23.3,30.2,3.0],[63.7,34.2,3.2,6.4,60.7,53.4,4.0],[59.1,81.1,30.1,10.3,30.0,22.2,3.0],[31.6,17.5,4.0,-0.6,15.7,42.2,1.0],[47.0,55.0,27.7,3.7,23.8,17.6,4.0],[62.8,50.2,39.9,5.8,14.0,36.8,3.0],[84.1,33.8,43.0,0.4,50.3,12.3,4.0],[4.8,42.1,11.6,9.5,15.4,9.4,2.0],[6.0,29.7,0.0,0.6,7.4,10.1,0.0],[47.8,38.1,8.8,-0.8,12.3,72.4,1.0],[7.7,36.2,3.4,-0.7,16.6,0.0,0.0],[40.5,26.4,3.8,-1.2,43.7,58.1,1.0],[40.0,55.6,34.9,6.5,62.8,0.0,4.0],[38.3,16.8,4.2,1.9,20.2,83.5,1.0],[57.7,60.5,23.6,3.9,21.3,58.6,3.0],[35.0,63.4,55.0,6.2,33.1,62.0,4.0],[62.7,72.3,21.6,8.2,65.4,33.5,4.0],[24.7,51.3,18.8,10.3,52.9,0.0,4.0],[72.1,64.6,46.8,6.2,23.7,41.9,4.0],[43.4,37.3,15.1,6.0,15.5,66.5,3.0],[80.6,41.4,37.0,0.6,22.5,51.5,3.0],[7.0,26.6,3.9,1.1,3.3,5.9,0.0],[9.2,31.8,6.8,-1.0,0.3,10.0,0.0],[31.2,45.5,13.7,1.1,38.0,27.8,3.0],[12.7,62.3,8.9,5.5,16.2,38.2,2.0],[19.4,29.5,8.6,0.7,12.5,19.0,0.0],[14.7,86.5,7.6,9.0,3.1,23.1,2.0],[12.8,21.4,5.2,1.6,6.9,7.3,0.0],[67.3,60.5,8.6,4.3,32.5,30.4,4.0],[8.8,40.6,0.0,1.0,5.6,13.8,0.0],[7.4,31.8,2.7,-1.8,8.0,15.9,0.0],[71.2,37.9,44.0,8.7,36.1,17.6,4.0],[31.5,51.0,15.0,6.3,3.4,25.8,3.0],[35.4,34.7,32.3,9.0,8.0,29.5,3.0],[19.1,22.2,5.5,0.3,8.1,33.5,1.0],[71.0,25.6,0.0,2.1,24.3,50.5,1.0],[6.5,30.2,4.1,-0.4,10.9,4.4,0.0],[13.8,16.1,12.6,-1.1,7.9,89.1,1.0],[61.3,39.7,10.1,7.0,61.7,14.0,4.0],[100.0,45.6,47.5,1.4,49.8,54.2,4.0],[53.0,47.3,55.6,0.9,11.6,61.1,3.0],[78.2,67.8,33.3,6.5,39.8,18.8,4.0],[22.7,83.5,10.1,8.6,13.1,43.4,2.0],[51.3,57.1,51.2,4.5,23.5,31.0,3.0],[46.8,73.4,29.0,13.4,41.5,42.0,4.0],[7.2,19.8,3.2,1.1,10.2,23.8,0.0],[7.8,28.2,2.8,0.1,16.6,14.0,0.0],[76.8,29.7,35.0,5.1,10.7,20.2,3.0],[52.1,56.9,42.3,1.3,25.1,45.7,3.0],[22.9,54.9,1.7,3.7,8.5,12.3,2.0],[77.1,68.3,17.4,0.9,13.8,24.0,4.0],[16.0,34.3,0.0,-0.2,1.7,17.3,0.0],[12.4,24.2,2.8,1.0,15.0,3.4,0.0],[18.0,50.7,0.5,-0.0,30.8,82.9,1.0],[32.3,38.0,8.2,0.7,5.4,18.7,2.0],[54.4,64.4,42.8,2.0,26.0,0.0,3.0],[24.2,28.3,3.0,0.4,22.8,53.9,1.0],[48.4,31.0,43.9,1.8,26.7,31.9,3.0],[69.3,63.9,37.2,4.5,23.6,29.4,4.0],[5.6,36.4,0.7,-0.2,13.5,5.9,0.0],[49.2,80.7,3.4,4.5,39.2,65.7,4.0],[46.0,41.3,9.5,-1.2,35.0,5.8,3.0],[12.8,26.6,3.0,-0.5,8.3,7.0,0.0],[51.7,47.8,30.3,2.9,30.1,41.6,3.0],[59.0,43.8,22.4,3.1,25.7,10.4,3.0],[2.1,28.5,0.6,-1.0,12.0,11.3,0.0],[0.0,71.5,6.6,5.6,18.7,38.8,2.0],[17.1,32.5,0.0,0.2,10.5,0.0,0.0],[8.2,48.0,4.5,7.0,7.7,49.2,3.0],[82.9,21.9,13.7,10.5,40.7,14.7,4.0],[4.4,29.7,0.0,-0.6,15.3,2.5,0.0],[15.7,86.5,2.4,10.1,4.4,0.0,2.0],[2.4,26.1,0.0,0.1,11.6,9.3,0.0],[36.8,37.2,8.7,0.3,36.3,45.6,1.0],[12.1,36.1,11.7,8.6,5.6,4.3,2.0],[52.7,29.7,9.7,1.9,29.6,28.3,1.0],[40.7,63.8,10.4,7.3,21.8,19.8,2.0],[15.8,35.2,1.7,-0.1,4.3,0.5,0.0],[71.9,34.0,8.9,1.2,11.4,81.5,1.0],[50.9,55.0,28.9,2.6,55.1,0.0,4.0],[6.0,33.0,0.9,-0.2,3.5,14.3,0.0],[45.4,58.5,31.4,9.7,35.1,55.1,4.0],[54.6,59.4,16.8,7.1,12.2,16.2,3.0],[75.8,49.5,42.2,4.7,61.2,10.3,4.0],[22.0,83.8,5.1,5.5,4.3,28.0,2.0],[70.0,51.3,46.4,6.0,11.6,26.9,3.0],[13.9,18.8,0.0,0.1,5.8,7.8,0.0],[12.4,56.9,13.1,-1.6,5.2,15.6,2.0],[8.5,32.8,4.9,-0.9,4.2,8.3,0.0],[0.0,29.4,3.1,-0.7,14.1,4.2,0.0],[46.1,19.5,0.1,-0.7,15.4,43.2,1.0],[22.2,19.7,11.7,-0.2,11.7,22.6,0.0],[49.1,43.0,37.4,5.3,32.9,35.0,3.0],[18.1,42.3,6.6,-3.7,24.6,5.2,2.0],[29.7,19.7,1.6,0.3,25.3,68.3,1.0],[4.9,31.5,3.8,0.1,12.2,21.2,0.0],[65.3,46.2,34.2,13.6,38.4,35.6,4.0],[32.7,27.1,20.3,8.2,35.3,28.1,4.0],[19.5,23.2,0.8,0.1,25.8,44.5,1.0],[67.6,47.0,31.3,8.7,44.9,37.3,4.0],[33.4,33.6,0.0,-0.3,16.6,58.9,1.0],[4.4,52.7,0.8,7.7,14.4,5.2,2.0],[19.7,36.3,3.4,-0.2,14.5,72.9,1.0],[3.8,34.4,7.5,0.9,13.3,15.4,0.0],[33.5,22.4,0.0,0.3,5.5,68.1,1.0],[35.7,29.9,6.6,-1.5,22.4,52.5,1.0],[6.2,54.6,16.2,2.3,12.3,34.6,2.0],[27.3,66.4,18.8,5.6,55.7,33.1,4.0],[43.1,48.6,26.8,-3.0,32.7,6.1,3.0],[24.9,49.7,6.7,8.3,30.3,22.4,2.0],[17.3,59.9,3.4,-0.9,12.9,23.0,2.0],[12.9,24.0,8.0,-0.9,7.3,19.4,0.0],[68.4,59.5,3.5,6.5,19.2,64.5,4.0],[15.0,20.2,0.0,2.0,24.5,79.0,1.0],[41.1,22.7,1.4,1.0,0.0,49.8,1.0],[62.0,39.0,35.0,11.0,78.6,12.2,4.0],[61.5,44.8,43.5,3.8,64.2,24.4,4.0],[31.0,24.6,2.3,1.6,36.1,88.7,1.0],[17.9,21.0,0.0,-0.5,6.3,16.9,0.0],[47.1,46.4,42.6,2.2,27.1,49.7,3.0],[30.8,55.0,4.6,4.1,0.0,0.0,2.0],[31.5,39.2,0.0,3.5,21.3,21.3,3.0],[10.4,28.5,7.2,-1.2,14.9,8.0,0.0],[54.4,26.9,23.4,4.1,34.3,44.3,3.0],[26.0,56.1,0.0,8.7,62.1,59.2,4.0],[15.7,69.7,6.0,2.4,13.9,8.1,2.0],[54.1,78.7,16.4,7.5,0.0,57.4,4.0],[10.0,30.1,3.0,0.8,10.9,0.0,0.0],[7.9,27.7,2.3,0.3,9.5,13.4,0.0],[35.1,54.2,2.2,12.1,9.9,12.5,2.0],[29.2,22.8,12.0,2.2,15.2,36.9,1.0],[55.5,48.5,15.5,1.7,20.9,0.0,3.0],[52.8,56.9,39.6,3.6,16.2,50.1,3.0],[8.3,31.2,4.6,0.7,7.3,14.8,0.0],[21.1,59.9,7.6,5.0,24.3,14.4,2.0],[66.9,34.5,28.8,4.0,54.8,29.1,4.0],[49.5,52.5,27.0,7.8,23.2,31.6,3.0],[31.5,24.7,10.7,0.9,3.3,63.2,1.0],[35.3,24.1,0.0,-0.8,10.1,38.8,1.0],[8.9,43.8,12.6,6.2,15.8,29.8,2.0],[55.9,37.5,14.2,-2.2,28.8,18.6,3.0],[0.0,21.1,0.6,-0.4,7.5,14.5,0.0],[61.3,51.1,47.2,5.6,0.0,18.6,4.0],[17.3,56.7,0.0,4.2,11.3,19.6,2.0],[14.7,57.6,7.3,1.9,7.9,16.5,2.0],[11.1,33.0,25.0,0.4,12.9,50.5,3.0],[48.5,21.5,1.7,-1.0,22.1,34.5,1.0],[35.6,11.8,11.2,0.3,15.5,85.1,1.0],[8.9,24.6,0.0,0.2,9.6,0.0,0.0],[36.8,30.8,7.5,2.1,17.9,53.0,1.0],[75.2,75.1,26.9,6.7,30.3,25.5,4.0],[36.6,34.9,8.6,-1.1,16.7,73.0,1.0],[41.4,53.8,8.9,7.3,56.2,25.0,4.0],[50.7,50.5,33.8,3.5,19.3,15.3,3.0],[45.3,28.1,9.2,1.4,13.1,39.9,1.0],[0.0,30.1,34.8,0.7,34.2,25.1,3.0],[0.0,26.3,0.0,1.0,12.5,12.4,0.0],[53.5,50.1,35.3,-2.9,7.6,50.0,3.0],[5.8,63.8,0.0,6.6,25.1,14.8,2.0],[33.0,44.2,17.9,2.5,63.3,21.3,4.0],[62.7,52.6,38.0,11.2,67.7,49.2,4.0],[57.7,41.9,2.5,0.9,38.1,66.9,1.0],[19.7,50.2,0.0,6.7,10.3,0.0,2.0],[48.9,52.2,29.3,7.7,24.1,57.4,3.0],[7.2,17.1,6.7,1.9,11.9,49.1,1.0],[55.1,67.2,34.9,13.2,96.3,21.1,4.0],[6.6,32.7,3.7,1.9,0.0,16.5,0.0],[30.3,63.3,36.6,4.9,38.4,61.7,3.0],[34.4,35.1,25.4,-0.1,38.3,31.8,3.0],[37.8,25.6,52.0,3.2,10.3,41.3,3.0],[10.0,27.3,0.0,0.8,10.2,4.4,0.0],[12.4,29.9,7.2,1.9,3.0,6.5,0.0],[14.0,29.8,6.3,0.0,13.1,9.6,0.0],[7.4,24.6,0.0,0.5,5.7,39.5,0.0],[29.3,67.4,14.8,6.6,15.8,40.9,2.0],[9.7,69.8,10.3,4.8,5.8,28.7,2.0],[59.8,37.8,30.3,3.0,11.3,22.9,3.0],[21.3,29.5,3.0,-0.9,6.9,49.6,1.0],[50.5,47.1,28.8,3.5,49.9,32.8,4.0],[8.4,28.1,3.0,0.8,1.4,15.9,0.0],[0.0,16.3,0.1,1.1,2.0,22.6,0.0],[73.7,69.9,40.2,7.8,60.2,25.0,4.0],[67.9,18.4,12.3,5.4,20.2,9.9,3.0],[50.4,24.7,8.2,3.0,8.1,100.0,1.0],[83.0,47.4,50.4,-1.3,12.2,21.7,3.0],[15.3,75.5,17.6,8.7,8.0,3.8,2.0],[14.1,41.4,3.4,-0.2,0.0,39.2,1.0],[39.2,34.2,0.0,1.0,10.7,45.3,3.0],[14.3,25.1,2.6,-0.6,12.2,6.8,0.0],[5.6,37.8,11.6,10.1,18.6,0.0,2.0],[59.0,69.8,24.6,11.7,22.8,41.4,4.0],[82.5,60.4,18.1,6.1,25.4,1.8,4.0],[6.1,10.0,4.3,0.0,2.5,0.0,0.0],[53.9,64.2,34.0,4.5,23.2,52.6,3.0],[27.7,38.2,5.0,6.3,0.0,39.9,2.0],[15.2,26.7,4.4,0.6,8.5,36.3,1.0],[46.6,65.9,10.5,8.4,42.8,32.5,4.0],[10.2,25.4,2.7,0.5,4.9,2.8,0.0],[19.8,40.5,21.1,4.9,5.9,42.6,3.0],[60.7,47.8,29.0,4.9,48.2,26.2,4.0],[45.2,48.7,26.2,5.2,2.5,17.6,3.0],[0.0,42.6,0.0,11.0,4.8,10.2,2.0],[34.6,28.8,5.7,1.7,14.6,89.6,1.0],[8.3,33.1,3.4,0.4,0.0,3.9,0.0],[47.8,25.6,6.4,-2.7,18.9,91.1,1.0],[24.7,65.4,9.4,1.8,5.2,37.7,2.0],[12.1,35.0,6.6,-1.9,3.5,0.0,0.0],[28.8,24.0,2.3,-0.7,16.9,62.5,1.0],[42.3,32.3,3.8,0.6,28.6,35.8,1.0],[26.1,74.2,6.3,1.6,13.1,19.6,2.0],[7.8,72.4,17.0,4.0,4.5,40.9,2.0],[82.2,76.9,51.2,2.0,97.3,27.9,4.0],[52.5,16.0,33.9,6.4,24.4,23.9,3.0],[11.5,31.6,6.0,6.5,10.5,11.7,2.0],[44.5,78.8,13.7,8.7,27.7,0.0,2.0],[27.0,30.2,13.9,7.1,22.4,34.9,3.0],[21.7,24.1,4.5,1.0,5.5,9.6,0.0],[24.9,32.7,4.3,0.8,22.7,100.0,1.0],[11.1,73.6,1.8,4.5,5.9,0.0,2.0],[6.6,30.1,1.6,0.6,11.3,3.5,0.0],[17.5,28.6,8.3,-0.8,1.3,88.7,1.0],[18.6,64.7,16.4,-1.7,17.7,18.1,2.0],[47.1,53.8,13.1,5.9,14.1,23.1,3.0],[39.2,37.6,30.6,1.1,19.4,46.8,3.0],[41.5,35.8,5.3,1.7,26.5,16.2,1.0],[96.0,78.0,45.1,5.9,33.9,49.1,4.0],[59.4,36.1,30.0,6.5,25.0,25.3,3.0],[42.2,42.1,8.2,0.1,29.6,1.7,3.0],[19.7,54.5,0.0,10.3,0.8,32.0,2.0],[14.8,34.7,3.4,0.1,4.8,19.1,0.0],[94.8,67.3,42.1,5.7,68.0,35.5,4.0],[13.9,33.1,3.5,0.7,12.6,3.4,0.0],[21.5,51.0,18.1,11.3,12.3,6.6,2.0],[36.0,54.3,6.2,8.3,8.0,0.0,2.0],[41.2,32.8,6.1,-2.5,26.5,62.0,1.0],[11.3,18.0,1.7,-0.9,20.0,5.3,0.0],[5.2,62.1,8.8,5.9,14.1,48.0,2.0],[17.0,31.4,3.6,0.7,29.3,46.9,1.0],[31.6,27.6,0.0,1.0,14.2,79.7,1.0],[17.7,92.1,2.1,6.2,19.8,0.0,2.0],[33.4,59.4,18.2,14.9,15.3,27.8,2.0],[8.9,34.5,1.3,1.4,21.1,46.8,1.0],[52.4,55.0,20.0,7.3,21.2,13.3,3.0],[53.8,38.4,13.4,4.6,38.8,8.0,3.0],[12.7,47.4,6.1,4.3,36.3,34.7,3.0],[20.6,48.3,22.5,3.3,24.9,47.0,3.0]],"k":5},"report":{"correct":710,"accuracy":0.8875,"cm":[[160,0,0,0,0],[6,152,0,2,0],[1,1,155,3,0],[3,14,18,115,10],[0,0,0,32,128]],"missed":19,"false":2,"seed":4172,"n":[1200,450,800],"choices":{"1":399,"3":410,"5":413,"9":412,"15":410},"best":5,"baseline":[184,112],"stress":{"correct":598,"accuracy":0.7475,"cm":[[160,0,0,0,0],[10,149,1,0,0],[3,1,154,2,0],[4,13,29,112,2],[0,2,14,121,23]],"missed":23,"false":1},"ablation":{"correct":666,"accuracy":0.8325,"cm":[[159,1,0,0,0],[6,152,0,2,0],[1,1,152,4,2],[3,12,17,91,37],[0,0,9,39,112]],"missed":17,"false":2},"names":["常态","扬尘干扰","局部热点","阴燃迹象","邻区联动"],"keys":["烟雾指数","表面温度℃","CO(ppm)","30秒温升℃","邻区烟雾均值","颗粒物指数"],"centers":[[9,28,3,0.3,8,12],[35,30,4,0.4,18,60],[17,60,7,7,12,18],[46,43,26,3,19,28],[59,59,31,6,49,34]],"sd":[[6,6,3,1,5,9],[15,7,4,1.3,10,21],[11,15,6,4,7,14],[19,12,13,3,10,17],[19,15,16,4,18,20]],"lower":[0,10,0,-6,0,0],"upper":[100,125,100,35,100,100],"demo":[[1083,0.123,[12.118,0.0,0.0,0.0,0.0]],[1055,0.3873,[0.0,7.477,0.0,0.0,0.0]],[860,0.3227,[0.0,0.0,7.836,0.0,0.0]],[669,0.5592,[0.0,0.0,0.0,6.256,0.0]],[1154,0.7705,[0.0,0.0,0.0,0.0,4.726]]]}},icons={"LayoutDashboard":"<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/>","Building2":"<path d=\"M10 12h4\"/><path d=\"M10 8h4\"/><path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/><path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\"/><path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\"/>","Boxes":"<path d=\"M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z\"/><path d=\"m7 16.5-4.74-2.85\"/><path d=\"m7 16.5 5-3\"/><path d=\"M7 16.5v5.17\"/><path d=\"M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z\"/><path d=\"m17 16.5-5-3\"/><path d=\"m17 16.5 4.74-2.85\"/><path d=\"M17 16.5v5.17\"/><path d=\"M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z\"/><path d=\"M12 8 7.26 5.15\"/><path d=\"m12 8 4.74-2.85\"/><path d=\"M12 13.5V8\"/>","BrainCircuit":"<path d=\"M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z\"/><path d=\"M9 13a4.5 4.5 0 0 0 3-4\"/><path d=\"M6.003 5.125A3 3 0 0 0 6.401 6.5\"/><path d=\"M3.477 10.896a4 4 0 0 1 .585-.396\"/><path d=\"M6 18a4 4 0 0 1-1.967-.516\"/><path d=\"M12 13h4\"/><path d=\"M12 18h6a2 2 0 0 1 2 2v1\"/><path d=\"M12 8h8\"/><path d=\"M16 8V5a2 2 0 0 1 2-2\"/><circle cx=\"16\" cy=\"13\" r=\".5\"/><circle cx=\"18\" cy=\"3\" r=\".5\"/><circle cx=\"20\" cy=\"21\" r=\".5\"/><circle cx=\"20\" cy=\"8\" r=\".5\"/>","CirclePlay":"<path d=\"M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/>","BellRing":"<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M22 8c0-2.3-.8-4.3-2-6\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/><path d=\"M4 2C2.8 3.7 2 5.7 2 8\"/>","ClipboardCheck":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"m9 14 2 2 4-4\"/>","ChartNoAxesCombined":"<path d=\"M12 16v5\"/><path d=\"M16 14v7\"/><path d=\"M20 10v11\"/><path d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\"/><path d=\"M4 18v3\"/><path d=\"M8 14v7\"/>","CloudFog":"<path d=\"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242\"/><path d=\"M16 17H7\"/><path d=\"M17 21H9\"/>","Thermometer":"<path d=\"M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z\"/>","Wind":"<path d=\"M12.8 19.6A2 2 0 1 0 14 16H2\"/><path d=\"M17.5 8a2.5 2.5 0 1 1 2 4H2\"/><path d=\"M9.8 4.4A2 2 0 1 1 11 8H2\"/>","Droplets":"<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z\"/><path d=\"M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\"/>","TrendingUp":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","ScanLine":"<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M7 12h10\"/>","Waves":"<path d=\"M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/><path d=\"M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/><path d=\"M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/>","MoveHorizontal":"<path d=\"m18 8 4 4-4 4\"/><path d=\"M2 12h20\"/><path d=\"m6 8-4 4 4 4\"/>","BedDouble":"<path d=\"M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8\"/><path d=\"M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4\"/><path d=\"M12 4v6\"/><path d=\"M2 18h20\"/>","PackageOpen":"<path d=\"M12 22v-9\"/><path d=\"M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.655 1.655 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z\"/><path d=\"M20 13v3.87a2.06 2.06 0 0 1-1.11 1.83l-6 3.08a1.93 1.93 0 0 1-1.78 0l-6-3.08A2.06 2.06 0 0 1 4 16.87V13\"/><path d=\"M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.636 1.636 0 0 0 1.63 0z\"/>","HousePlug":"<path d=\"M10 12V8.964\"/><path d=\"M14 12V8.964\"/><path d=\"M15 12a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-2a1 1 0 0 1 1-1z\"/><path d=\"M8.5 21H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2v-2\"/>","Warehouse":"<path d=\"M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11\"/><path d=\"M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8z\"/><path d=\"M6 13h12\"/><path d=\"M6 17h12\"/>","FlaskConical":"<path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\"/><path d=\"M6.453 15h11.094\"/><path d=\"M8.5 2h7\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","ShieldCheck":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","MapPin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>","Bell":"<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","FileDown":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M12 18v-6\"/><path d=\"m9 15 3 3 3-3\"/>","Pause":"<rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/><rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/>","Play":"<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"/>","TriangleAlert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","MailOpen":"<path d=\"M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0l8 6Z\"/><path d=\"m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10\"/>","RadioTower":"<path d=\"M4.9 16.1C1 12.2 1 5.8 4.9 1.9\"/><path d=\"M7.8 4.7a6.14 6.14 0 0 0-.8 7.5\"/><circle cx=\"12\" cy=\"9\" r=\"2\"/><path d=\"M16.2 4.8c2 2 2.26 5.11.8 7.47\"/><path d=\"M19.1 1.9a9.96 9.96 0 0 1 0 14.1\"/><path d=\"M9.5 18h5\"/><path d=\"m8 22 4-11 4 11\"/>","ClipboardList":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>","Maximize2":"<path d=\"M15 3h6v6\"/><path d=\"m21 3-7 7\"/><path d=\"m3 21 7-7\"/><path d=\"M9 21H3v-6\"/>","Layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","Box":"<path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/><path d=\"m3.3 7 8.7 5 8.7-5\"/><path d=\"M12 22V12\"/>","Radio":"<path d=\"M16.247 7.761a6 6 0 0 1 0 8.478\"/><path d=\"M19.075 4.933a10 10 0 0 1 0 14.134\"/><path d=\"M4.925 19.067a10 10 0 0 1 0-14.134\"/><path d=\"M7.753 16.239a6 6 0 0 1 0-8.478\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","ChevronLeft":"<path d=\"m15 18-6-6 6-6\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","ChartSpline":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7\"/>","SlidersHorizontal":"<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","FilePlus2":"<path d=\"M11.35 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v5.35\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M14 19h6\"/><path d=\"M17 16v6\"/>","Activity":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>","SquareCheckBig":"<path d=\"M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344\"/><path d=\"m9 11 3 3L22 4\"/>","Square":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/>","History":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>","Grid3X3":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M3 15h18\"/><path d=\"M9 3v18\"/><path d=\"M15 3v18\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","Info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>"};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)),sum=a=>a.reduce((b,v)=>b+v,0),round=x=>Math.round(x*10)/10,pad=n=>String(n).padStart(2,'0'),join=a=>a.join(''),daytime=()=>new Date().toLocaleTimeString('zh-CN',{hour12:false}),I=(k,n=18)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round">${icons[k]||''}</svg>`,
+B=(a,l,ic='',cl='',v='')=>`<button type="button" class="${cl}" data-a="${a}" data-v="${v}">${ic?I(ic):''}${l}</button>`,
+pill=(s,c=0)=>`<span class="pill l${c}"><i></i>${s}</span>`,
+{model:M,report:R}=RAW, {names,centers,lower,upper}=R,
+brand=D?'栖安':'仓炬',full=D?'校园宿舍消防监测平台':'仓库火灾智能预警平台',loc=D?'明远公寓 · 2 号楼':'东港物流中心 · 1 号库',thing=D?'房间':'货位',method=D?'CART 决策树':'加权 K 近邻',noun=D?'楼层':'货区',
+tools=[['LayoutDashboard',D?'消防总览':'监测大屏'],[D?'Building2':'Boxes',D?'楼层监测':'货区监测'],['BrainCircuit',D?'AI 研判':'AI 溯源'],['CirclePlay',D?'应急演练':'火情推演'],['BellRing','事件中心'],['ClipboardCheck',D?'宿舍巡检':'仓储巡检'],['ChartNoAxesCombined','数据分析']],
+keys=D?['烟雾指数','端子温度','一氧化碳','相对湿度','20 秒温升']:['烟雾指数','表面温度','一氧化碳','30 秒温升','邻区烟雾均值','颗粒物指数'],units=D?['','℃','ppm','%','℃']:['','℃','ppm','℃','',''],
+sensorIcons=D?['CloudFog','Thermometer','Wind','Droplets','TrendingUp']:['CloudFog','Thermometer','Wind','TrendingUp','ScanLine','Waves'],
+topics=D?['夜间烟气异常','回路缓慢过热','洗漱湿雾干扰']:['货架阴燃与邻区变化','单点异常升温','装卸扬尘干扰'],
+story=D?['烟雾和一氧化碳先后升高。观察独立提示和人工签收。','端子温度上行，烟雾变化小。比较两种监测信号。','湿度随烟雾读数上升。保留线索，核对环境因素。']:['核心货位先异常，随后相邻测点出现响应。','货物表面持续升温，邻区信号基本稳定。','装卸时颗粒物读数增大，比较它与阴燃的差异。'],
+steps=D?['确认模拟房号与时间','登记校内值班联络','核对疏散组织反馈','记录复核结论']:['核对货架编号与批次','汇总相邻货位信号','登记预案响应反馈','归档复核意见'],
+checkItems=D?['走廊及楼梯间通行情况','房间用电与插座外观','探测器与故障记录','疏散标志与照明状态','夜间巡查和交接记录']:['货物堆放与通道状态','热像视场与遮挡状况','消防设施状态记录','装卸作业与异常热源','库存变更与值班交接'],
+rows=seq(D?32:12,i=>D?String(101+100*Math.floor(i/8)+i%8):'ABC'[Math.floor(i/4)]+'-'+pad(i%4+1)),
+labels=D?['1F','2F','3F','4F']:['A 区','B 区','C 区'],start=D?18:6,group=i=>Math.floor(i/(D?8:4)),zone=i=>labels[group(i)],pos=i=>rows[i]+(D?' 室':''),
+clr=['#18ad8a','#3a94ed','#f6a320','#f45853'],level=['平稳','待核实','预警','紧急'],
+explain=D?['当前组合接近平稳样本，持续观察设备质量。','湿度与烟雾读数同时偏高，需排查干扰并核对其他信号。','端子温升值得关注，登记电气专业复核。','烟气信号异常，优先核对火警来源与预案响应。']:['样本接近常态，关注下一采样周期。','颗粒物可能来自装卸过程，仍需核对其他证据。','局部升温突出，核对热像视场与批次变化。','烟雾与气体组合异常，优先核对火警和现场反馈。','相邻货位信号也在变化，扩大信息核对范围。'];
+function infer(x){
+ let w,path=[]
+ if(D){
+   let t=M
+   while(t.f!==undefined){
+     const a=x[t.f]<=t.t;path.push([keys[t.f],x[t.f]+(a?' ≤ ':' > ')+t.t]);t=a?t.l:t.r
+   }
+   w=t.slice()
+ }else{
+   w=names.map(()=>0)
+   const near=M.train.map((r,i)=>[Math.sqrt(sum(x.map((v,j)=>((v-r[j])/M.sd[j])**2))),i,r[6]]).sort((a,b)=>a[0]-b[0]).slice(0,M.k)
+   for(const [d,i,c] of near){w[c]+=1/(d+.2);path.push(['#'+String(i+1).padStart(4,'0')+'　'+names[c],'d = '+d.toFixed(3)])}
+ }
+ const n=sum(w),p=w.map(v=>v/n),c=p.indexOf(Math.max(...p))
+ const hard=x[0]>=55&&x[2]>=22,hot=x[1]>=(D?65:70)&&x[D?4:3]>=4,
+ lev=hard?3:hot||c>=2?2:c===1||p[c]<.65?1:0
+ return {p,c,n,path,lev,note:hard?'烟雾与 CO 双条件命中':hot?'温度与温升双条件命中':p[c]<.65?'分类分歧，需人工复核':'按模型类别提示'}
+}
+function save(){try{localStorage.setItem('firelab3'+brand,JSON.stringify(db))}catch{toast('浏览器未允许保存，本次记录仅在当前页有效')}}
+let db;try{db=JSON.parse(localStorage.getItem('firelab3'+brand))}catch{}
+let pg=0,sel=start,ti=0,scene=0,speed=1,running=false,flat=false,hist=0,filter=0,band=0,chart=0,lab=centers[3].slice(),live=true,done=[],mode=0,runId=0,last=0,view=null
+const defaultRead=i=>centers[0].map((v,j)=>round(Math.max(0,v+Math.sin(i*2.11+j)*[4,3,1.6,D?8:.5,D?.5:3,6][j])))
+function reading(i){
+ if(i===start)return (D?[27,61,5,55,5.4]:[48,48,24,4.2,21,28]).slice()
+ if(i===(D?11:8))return centers[1].slice()
+ if(i===(D?29:3))return centers[2].slice()
+ return defaultRead(i)
+}
+const adj=i=>[i-4,i+4,i%4?i-1:-1,i%4<3?i+1:-1].filter(j=>j>=0&&j<12)
+function snap(){
+ const all=rows.map((_,i)=>reading(i).map((v,j)=>round(v+Math.sin(ti*.19+i*.53+j)*[.8,.7,.3,D?2:.15,D?.2:.6,2][j])))
+ if(!D)for(let i=0;i<12;i++)all[i][4]=round(sum(adj(i).map(k=>all[k][0]))/adj(i).length)
+ return all.map((x,i)=>({x,i,...infer(x)}))
+}
+let cache=snap()
+const ts=x=>new Date(Date.now()-x*60000).toLocaleTimeString('zh-CN',{hour12:false})
+if(!db){
+ db={logs:cache.filter(z=>z.lev).sort((a,b)=>b.lev-a.lev).map(({x,i,lev,c},idx)=>({id:idx+1,time:ts(6+idx*9),i,lev,c,x,stat:0,src:'监测样例',memo:''})),checks:[]}
+ save()
+}
+function addLog(i,x,src){
+ const {lev,c}=infer(x)
+ if(!lev)return
+ db.logs.unshift({id:(db.logs[0]?.id||0)+1,time:daytime(),i,lev,c,x:x.slice(),stat:0,src,memo:''});save()
+}
+function mark(x){return (D?'室 ':'货位 ')+rows[x]}
+function toast(s){const b=$('#toast');b.textContent=s;b.classList.add('show');clearTimeout(last);last=setTimeout(()=>b.classList.remove('show'),2300)}
+function sampleAt(t=mode,h=scene){
+ let f=h===0?[0,0.12,.4,.72,1,1,.62,.18,.06]:[0,.06,.25,.55,.86,1,.8,.4,.1]
+ let v=Math.min(7,Math.floor(t/10)),u=(t-10*v)/10,k=f[v]*(1-u)+f[v+1]*u
+ let a=centers[0],b=(D?[[68,52,36,59,2.7],[23,78,8,50,6],[46,30,3,91,.5]]:[[74,72,42,6,64,34],[19,86,8,8,13,16],[42,31,4,.4,19,81]])[h]
+ const temp=s=>{let j=Math.max(0,Math.min(7,Math.floor(s/10))),l=(Math.max(0,s)-10*j)/10;return round(a[1]+(b[1]-a[1])*(f[j]*(1-l)+f[j+1]*l))}
+ let x=a.map((v,j)=>round(v+(b[j]-v)*k))
+ const m=D?4:3; x[m]=Math.min(upper[m],Math.max(lower[m],round(x[1]-temp(t-(D?20:30)))) )
+ if(!D&&h===0)x[4]=round(8+56*Math.max(0,Math.min(1,(t-25)/18))*(t<=53?1:Math.max(0,(80-t)/27)))
+ return x
+}
+function saveFile(name,data,type='text/plain'){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:type+';charset=utf-8'}));a.download=brand+'-'+name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+function csv(fn,lines){saveFile(fn+'.csv','\ufeff'+lines.map(r=>r.map(s=>'"'+String(s).replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv')}
+
+
+function plan(focus=sel,data=cache,small=false){
+ const f=group(focus),subset=D?data.slice(f*8,f*8+8):data
+ if(flat&&!small)return `<div class="map2 ${D?'':'aisles'}">${join(subset.map(({i,x,lev},n)=>`${n===4||n===8?'<div class="lane">'+I('MoveHorizontal',16)+(D?' 公共走廊 ':' 货运通道 ')+I('MoveHorizontal',16)+'</div>':''}<button data-a="pick" data-v="${i}" class="l${lev} ${focus===i?'picked':''}">${I(D?'BedDouble':'PackageOpen',26)}<b>${rows[i]}</b><small>${x[1].toFixed(1)}℃</small><em>${level[lev]}</em></button>`))}</div>`
+ let s='',over='',ax=D?172:161,ay=D?48:92
+ const q=n=>Math.round(n*10)/10,P=(x,y,z=0)=>[q(ax+x*.985-y*.468),q(ay+x*(D?.205:.185)+y*(D?.745:.685)-z)],
+ p=(...v)=>P(...v).join(','),
+ poly=(a,fill,stroke='none',width=.7)=>{s+=`<polygon points="${a.map(x=>p(...x)).join(' ')}" fill="${fill}" stroke="${stroke}" stroke-linejoin="round" stroke-width="${width}"/>`},
+ line=(a,b,c,w=1,d='')=>{s+=`<polyline points="${p(...a)} ${p(...b)}" fill="none" stroke="${c}" stroke-width="${w}" ${d?'stroke-dasharray="'+d+'"':''}/>`},
+ rect=(x,y,w,h,z,color,st='none',sw=.7)=>poly([[x,y,z],[x+w,y,z],[x+w,y+h,z],[x,y+h,z]],color,st,sw),
+ box=(x,y,w,h,z,H,c,front,right,stroke='none')=>{
+ poly([[x,y+h,z],[x+w,y+h,z],[x+w,y+h,z+H],[x,y+h,z+H]],front,stroke)
+ poly([[x+w,y,z],[x+w,y+h,z],[x+w,y+h,z+H],[x+w,y,z+H]],right||front,stroke)
+ rect(x,y,w,h,z+H,c,stroke)
+ },circle=(x,y,z,r,c)=>{let [a,b]=P(x,y,z);s+=`<circle cx="${a}" cy="${b}" r="${r}" fill="${c}"/>`},
+ wood=['#fae1bc','#c99761','#b6885c'],wall=['#ffffff','#b8d0d4','#8daeb8'],metal=['#82b4e6','#486f96','#284769']
+ const W=620,H=296
+ rect(-3,-2,W+12,H+19,-13,'#07182b24')
+ box(0,0,W,H,-12,12,...(D?['#d8e7eb','#a4bec8','#8eabb5']:['#263950','#1f314a','#365273']))
+ if(D){
+  rect(2,121,W-4,54,0,'#abcfc9')
+  for(let a=0;a<19;a++)line([a*32+6,121,1],[a*32+6,175,1],'#90bfb9')
+  box(0,0,W,5,0,35,...wall)
+  for(let i=0;i<4;i++){
+   let x=60+i*128
+   box(x+24,5,82,2,8,22,'#cdeaf9','#8ec7dc','#86bcd1')
+   for(let j=0;j<4;j++)box(x+24+27*j,5,2,2,8,22,...wall)
+   box(x+23,5,85,4,7,2,...wall)
+  }
+  function stairs(x){
+   box(x,6,49,111,0,3,'#ecf4f2','#a9c5cc')
+   for(let j=0;j<9;j++)box(x+5,11+j*10,39,10,1,24-2.5*j,'#f5fafb','#9eb9c4')
+   for(let j=0;j<9;j++)box(x+5,185+j*10,39,10,1,2.5*j+1,'#f5fafb','#9eb9c4')
+   for(let d of [7,43])line([x+d,12,33],[x+d,99,11],'#609091',2)
+   for(let y of [65,227]){let [a,b]=P(x+25,y,13);s+=`<g transform="translate(${a-11} ${b-10})"><rect width="22" height="20" rx="4" fill="#00947b"/><path d="M4 15h5v-4h4V7h5" fill="none" stroke="white" stroke-width="2"/></g>`}
+  }
+  stairs(3)
+  for(const row of [0,1]){
+   let y=row?176:5
+   box(54,y,5,115,0,25,...wall)
+   for(let j=0;j<4;j++){
+    let {i,lev}=subset[j+row*4],x=59+j*128,c=clr[lev],zz=col=>lev?col:c
+    s+=`<g data-a="pick" data-v="${i}" class="room"><title>${pos(i)} · ${level[lev]}</title>`
+    rect(x,y,125,115,1,lev||focus===i?c+'30':'#eef3ef',focus===i?c:'#fff',focus===i?2:1)
+    for(let n=1;n<8;n++)line([x+n*15,y+2,2],[x+n*15,y+113,2],'#829da126')
+    for(let b of [0,1]){
+     let bx=x+8+85*b,by=y+(row?36:9)
+     box(bx,by,29,66,1,7,...wood)
+     box(bx+1,by+1,27,64,8,5,'#fff','#e2eef7','#d5e5e8')
+     box(bx+1,by+(row?2:17),27,46,13,2,lev===2?'#edb56c':b?'#74acc9':'#7cbdb6','#5591a5','#6494b0')
+     box(bx+3,by+(row?50:3),23,11,13,4,'#fafefe','#dce8ed','#d9e7ea')
+     box(bx-1,by+(row?65:0),31,3,1,20,...wood)
+     let dy=y+(row?5:84)
+     box(bx,dy,30,20,0,14,...wood)
+     box(bx+5,dy+4,16,10,14,2,'#ecf9fc','#c5cfcf')
+     box(bx+22,dy+4,5,5,14,5,'#e6b675','#c58053')
+    }
+    box(x+41,y+(row?96:4),43,14,0,12,...wood)
+    for(let a=0;a<3;a++)box(x+46+a*7,y+(row?98:7),4,9,12,6+a*2,'#eaf2f2',['#e18d5a','#719bb3','#5ca697'][a])
+    let cy=row?y:y+110
+    for(let dx of [0,85])box(x+dx,cy,41,5,0,row?16:12,...wall)
+    line([x+42,cy,1],[x+54,cy+(row?24:-24),1],'#986b42',3)
+    box(x+123,y,5,115,0,25,...wall)
+    s+='</g>'
+   }
+  }
+  for(let a=0;a<6;a++){
+   let x=78+a*90;line([x,148,1],[x+46,148,1],'#eafffd',1.7,'6 5')
+   let u=x+(a<3?4:42),dir=(a<3?9:-9);for(let b of [-1,1])line([u,148,1],[u+dir,148+b*6,1],'#eafffd',2)
+  }
+  stairs(573)
+  box(0,292,W,4,0,11,...wall);box(615,4,5,287,0,13,...wall)
+  for(let x of [56,564])for(let y of [125,167]){
+    box(x-5,y-5,12,10,1,13,'#eee','#acbcbb')
+    for(let j=0;j<6;j++)circle(x+Math.cos(j*2)*5,y+Math.sin(j*2)*4,16+j,4+j%3,j%2?'#398e73':'#76bc83')
+  }
+ }else{
+  for(let j=1;j<31;j++)line([20*j,1,1],[20*j,H-1,1],'#5c839a44')
+  for(let j=1;j<15;j++)line([1,20*j,1],[W-1,20*j,1],'#5c839a44')
+  box(0,0,618,5,1,24,...metal)
+  for(let x=4;x<618;x+=34)box(x,1,3,5,20,6,'#ffd084','#ff9e49')
+  for(let [x,y] of [[10,14],[10,221],[610,22],[610,261]]){
+   box(x,y,5,5,0,52,...metal);box(x-5,y,16,5,52,3,'#d6f5ff','#76e3f6');circle(x+3,y,53,11,'#7fe9ff23')
+  }
+  for(let j=0;j<3;j++){
+   let y=j*91+20;
+   rect(60,y-5,518,58,1,'#24384c','#80c2e0',1)
+   for(let x of [56,580])line([x,9,1],[x,287,1],'#ffba57',1.3,'8 7')
+   for(let y2 of [y+60,y-9])line([15,y2,1],[604,y2,1],'#efb669',1.15,'11 6')
+   let [cx,cy]=P(23,y+30,2);s+=`<text x="${cx}" y="${cy}" fill="#a9c3de" font-size="22" font-weight="900" transform="rotate(12 ${cx} ${cy})">${'ABC'[j]}</text>`
+   for(let k=0;k<4;k++){
+    const i=j*4+k,x=68+k*128,lev=data[i].lev,col=clr[lev]
+    s+=`<g data-a="pick" data-v="${i}" class="room"><title>${pos(i)} · ${level[lev]}</title>`
+    rect(x-4,y-3,121,54,1,lev||i===focus?col+'59':'#162338',focus===i?col:'none',2)
+    for(let layer=0;layer<3;layer++){
+     let z=layer*20+2
+     box(x,y,112,42,z,3,'#91b9d0','#e89142','#426998')
+     for(let r=0;r<2;r++)for(let t=0;t<5;t++){
+      let a=x+4+t*21,b=y+2+r*19
+      if((i*7+t*19+layer+r)%13<1)continue
+      let orange=lev>1,blue=(i+t+layer)%6===0&&!orange,top=orange?'#ffba62':blue?'#a2c7e8':'#d2ad83',face=orange?'#df6f2c':blue?'#608bb5':'#a27e59',edge=orange?'#a44125':blue?'#486794':'#80674f'
+      box(a,b,19,17,z+3,15,top,face,edge)
+      rect(a+8,b,3,17,z+18,blue?'#d1f3fe':'#f6dcb4')
+      if(r&&t%2)line([a+2,b+17,z+12],[a+8,b+17,z+12],'#f1e4d1',3)
+     }
+    }
+    for(let a of [x,x+110]){
+     box(a,y+39,3,4,0,65,...metal);box(a,y,3,4,59,6,...metal)
+     line([a+3,y+40,4],[a+3,y+1,59],'#96b0ce',1.4)
+     line([a+3,y+40,59],[a+3,y+1,4],'#96b0ce',1.4)
+    }
+    if(lev>1||focus===i){
+     let [a,b]=P(x+54,y+39,33)
+     s+=`<ellipse cx="${a}" cy="${b}" rx="77" ry="53" fill="url(#heat)" opacity="${lev>1?.88:.21}"/>`
+     line([x,y+42,62],[x+112,y+42,62],col,2)
+    }
+    s+='</g>'
+   }
+  }
+  for(let j of [0,1,2,3]){
+   let x=76+126*j
+   box(x,274,100,20,0,3,...metal)
+   for(let a=0;a<11;a++)line([x+8*a+10,274,4],[x+8*a,294,4],'#f7ae46',3)
+  }
+ }
+ for(let {i,lev,x} of subset){
+  let [a,b]=D?P(121+i%4*128,i%8<4?74:221,6):P(125+128*(i%4),40+91*group(i),69),active=i===focus,co=D?(active?'#0a3538':'#fff'):(active?'#ffae52':'#0c1e33'),l=clr[lev],c=D?(active?'white':'#193f47'):(active?'#152035':'white')
+  over+=`<g transform="translate(${a} ${b})" data-a="pick" data-v="${i}" role="button" tabindex="0" aria-label="${pos(i)}，${level[lev]}" class="tag"><rect x="-33" width="66" height="27" y="-13" rx="7" fill="#071e3330" transform="translate(0 3)"/><rect x="-33" width="66" height="27" y="-13" rx="7" fill="${co}" stroke="${lev||active?l:'none'}" stroke-width="1.4"/><circle cx="-21" r="4" fill="${active&&!D&&lev===2?'#9e3900':l}"/><text x="5" y="5" text-anchor="middle" fill="${c}" font-size="15" font-weight="bold">${rows[i]}</text><title>${pos(i)} · ${x[1].toFixed(1)} ℃ · ${level[lev]}</title></g>`
+ }
+ return `<svg class="model" viewBox="0 0 820 ${D?427:445}" xmlns="http://www.w3.org/2000/svg" aria-label="${D?'宿舍楼层轴测图':'货架分区轴测图'}"><defs><radialGradient id="heat"><stop stop-color="#ffb03c"/><stop offset=".65" stop-color="#ff531d" stop-opacity=".45"/><stop offset="1" stop-color="#ff531d" stop-opacity="0"/></radialGradient></defs>${s}${over}</svg>`
+}
+
+
+const title=(s,r='',ic='')=>`<div class="row title"><h3>${ic?I(ic):''}${s}</h3>${r}</div>`,
+tabs=(a,arr,k)=>`<div class="tabs">${join(arr.map((v,i)=>B(a,v,'',i===k?'on':'',i)))}</div>`,
+link=(v,l='查看全部')=>B('nav',l+' ›','','link',v),
+waiting=()=>db.logs.filter(x=>x.stat===0).length,
+box=(s,body)=>`<div class="panel">${s}${body}</div>`,
+help='本平台使用虚构场景和合成数据，仅供课程演示。所有记录仅保存在本机浏览器。真实火情请立即报警并遵循现场预案，不得等待模型判断。';
+const ctag=n=>pill(level[n],n)
+function shell(){
+ const logo=`<button class="brand" data-a="nav" data-v="0"><span>${I(D?'HousePlug':'Warehouse',27)}</span><b>${brand}<small>${D?'Q I  A N':'C A N G  J U'}</small></b>${D?'':'<strong>仓库火灾智能预警平台</strong>'}</button>`
+ const mark=`<div class="badge">${I('FlaskConical',15)}教学模拟</div>`
+ const nav=`<nav>${join(tools.map(([ic,v],i)=>B('nav',v+(i===4&&waiting()?'<em>'+waiting()+'</em>':''),ic,i===pg?'active':'',i)))}${B('info','使用说明','CircleHelp','guidebtn')}</nav>`
+ const clock=`<time id="now">${daytime()}</time>`
+ const etc=B('info','使用说明','CircleHelp','info')
+ $('#root').innerHTML=D?`<aside>${logo}<div class="areaLabel">校园宿舍消防监测</div>${nav}<div class="guide"><b>${I('ShieldCheck')} 课程演示</b><p>模拟数据仅用于教学，<br>未接入真实消防设备。</p>${etc}</div></aside><main><header><span>${I('MapPin',16)} ${loc}</span><div class="actions">${mark}${clock}${B('nav','','Bell','dotButton',4)}</div></header><div id="page"></div></main>`:`<header>${logo}${nav}<div class="actions">${mark}${clock}${etc}</div></header><main><div id="page"></div></main>`
+}
+function pageTop(){
+ let act=pg===0?B('nav',D?'开始演练':'进入推演','CirclePlay','primary',3):pg===1?B('csv','导出快照','Download',''):pg===2?B('load','读取当前测点','ScanLine'):pg===3?B('out','导出过程','FileDown'):pg===4?B('logcsv','导出记录','Download'):pg===5?B('checkcsv','导出巡检','Download'):B('data','导出试验结果','Download')
+ const hints=[D?'点击房间，查看传感器读数与风险来源。':loc+'　/　普通纸箱货物库',D?'按楼层定位，点选房间可调取详情。':'核对货位、库存类别与相邻测点。','拖动滑块，观察分类和预警依据的变化。','可暂停、拖动时间轴或切换速度。所有操作均为模拟。','逐条签收、复核，记录保存在本设备。',D?'逐间登记检查结果，跟进待整改项目。':'逐区核查，按货位留存异常与整改记录。','分类结果来自独立合成测试集，仅用于算法对照。']
+ return `<div class="headrow"><div><h1>${pg===0?(D?'宿舍消防总览':'全库态势监测'):tools[pg][1]}</h1><p>${hints[pg]}</p></div><div class="actions">${!pg?B('live',live?'暂停数据':'恢复数据',live?'Pause':'Play','pause'):''}${act}</div></div>`
+}
+function cards(){
+ let n=cache.length,c=cache.filter(z=>z.lev>=2).length,q=cache.filter(z=>z.lev===1).length,best=cache.reduce((b,z)=>b.x[1]>z.x[1]?b:z)
+ let list=D?[['Building2','监测房间',n,'间','4 个楼层',1],['ShieldCheck','运行平稳',n-c-q,'间','房间状态',1],['TriangleAlert','预警及以上',c,'间',q+' 间待核实',1],['MailOpen','待签收事件',waiting(),'条','事件中心',4]]:[['Boxes','监测货位',n,'个','3 个货区',1],['Thermometer','最高表温',best.x[1].toFixed(1),'℃',rows[best.i]+' 货位',1],['RadioTower','预警及以上',c,'处',q+' 处待核实',1],['ClipboardList','待签收事件',waiting(),'条','事件中心',4]]
+ return `<div class="stats">${join(list.map(([ic,l,v,u,h,g],i)=>`<button class="panel stat k${i}" data-a="stat" data-v="${i}"><span class="sym">${I(ic,23)}</span><span class="num"><small>${l}</small><strong>${v}</strong> ${u}</span><span class="tiny">${h}</span></button>`))}</div>`
+}
+function sceneView(){
+ return `<section class="panel space">${title(D?'楼层分布':'货架监测图',`<div class="actions">${tabs('flat',['立体','平面'],+flat)}${B('large','','Maximize2','square')}</div>`,D?'Layers':'Box')}<div class="canvas"><div class="floor">${D?tabs('group',labels,group(sel)):'<span>'+I('ScanLine',16)+' 01 仓　/　A – C 区</span>'}</div>${plan()}<div class="legend">${join(level.map((l,k)=>`<span><i style="background:${clr[k]}"></i>${l}</span>`))}</div></div></section>`
+}
+function meters(x){
+ return `<div class="meters">${join(keys.map((k,i)=>`<div><span>${I(sensorIcons[i],16)}${k}</span><b>${x[i].toFixed(1)} <small>${units[i]}</small></b></div>`))}</div>`
+}
+function spot(z=cache[sel]){
+ return `<section class="panel spot">${title(D?'房间实况':'测点详情',ctag(z.lev),'Radio')}<div class="identity"><h2>${pos(z.i)}</h2><span>${zone(z.i)} · ${D?'双人间':stock(z.i)}</span>${B('prev','','ChevronLeft','square')+B('next','','ChevronRight','square')}</div>${meters(z.x)}<div class="call l${z.lev}"><span>${I('BrainCircuit',21)} AI 研判</span><b>${names[z.c]}</b>${B('load','详情 ›','','link')}</div>${pg===1?`<div class="actions more">${B('inspect','去巡检','ClipboardCheck')+B('nav','模拟演练','Play','primary',3)}</div>`:''}</section>`
+}
+function recent(){
+ return box(title('最近事件',link(4),'BellRing'),`<div class="recent">${db.logs.length?join(db.logs.slice(0,3).map(l=>`<button data-a="log" data-v="${l.id}"><i style="background:${clr[l.lev]}"></i><span><b>${pos(l.i)} · ${names[l.c]}</b><small>${l.time}　${l.src}</small></span><em>${['待签收','待复核','已归档'][l.stat]}</em></button>`)):'<p>暂无记录</p>'}</div>`)
+}
+function graph(values,times,unit='',col='var(--accent)',wid=610,hei=175){
+ const max=Math.ceil(Math.max(...values,10)/4)*4,min=Math.min(0,Math.floor(Math.min(...values)/4)*4),v=hei-36,dx=(wid-74)/(values.length-1),y=x=>14+v*(max-x)/(max-min),path=values.map((x,i)=>(i?'L':'M')+(45+i*dx).toFixed(2)+' '+y(x).toFixed(2)).join(' ')
+ return `<svg viewBox="0 0 ${wid} ${hei}" class="chart" role="img" aria-label="变化曲线"><defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".27"/><stop offset="1" stop-color="${col}" stop-opacity=".015"/></linearGradient></defs>${join(seq(5,i=>`<path d="M44 ${14+v*i/4}h${wid-72}" stroke="currentColor" opacity=".22" stroke-dasharray="4 4"/><text x="34" y="${19+v*i/4}" text-anchor="end">${max-(max-min)*i/4}</text>`))}<path d="${path} L${wid-29} ${14+v} H45Z" fill="url(#fade)"/><path d="${path}" fill="none" stroke="${col}" stroke-linejoin="round" stroke-width="2.6"/>${join(values.map((x,i)=>`<circle cx="${45+dx*i}" cy="${y(x)}" r="${i===values.length-1?4:2}" fill="${col}"><title>${x.toFixed(1)} ${unit}</title></circle>`))}${join(times.map((s,i)=>`<text text-anchor="middle" x="${45+(wid-74)*i/(times.length-1)}" y="${hei-3}">${s}</text>`))}</svg>`
+}
+function trend(){
+ let h=hist?24:60,base=cache[sel].x[chart],v=seq(25,i=>round(Math.max(0,base+(i===24?0:Math.sin(sel+i*1.36+h)*base*.09+Math.cos(i*.58)*base*.07-(cache[sel].lev>=2?base*.42:0)*(1-i/24)))))
+ return box(title('模拟趋势 · '+rows[sel],tabs('hist',['1 小时','24 小时'],hist),'ChartSpline'),`<div class="plot"><div class="row">${tabs('chart',keys.slice(0,3),chart)}<b>${base.toFixed(1)} ${units[chart]}</b></div>${graph(v,seq(5,i=>i===4?'当前':'−'+(h-h*i/4)+(hist?'h':'m')),units[chart])}</div>`)
+}
+const stock=i=>['纸品','织物','日杂','文具'][i%4]+' · '+String(201+i)
+function table(h,rs){return `<div class="scroll"><table><thead><tr>${join(h.map(k=>'<th>'+k+'</th>'))}</tr></thead><tbody>${join(rs.map(row=>'<tr>'+join(row.map(k=>'<td>'+k+'</td>'))+'</tr>'))}</tbody></table>${!rs.length?'<p class="empty">当前条件下没有记录</p>':''}</div>`}
+function list(){
+ let a=cache.filter(z=>!band||group(z.i)===band-1).filter(z=>!view||z.lev>=view)
+ return box(title(thing+'台账',tabs('band',['全部',...labels],band)),`<div class="selectrow">${tabs('view',['全部状态','关注及以上','预警及以上'],view||0)}<small>${a.length} 个测点</small></div>`+table([thing,noun,D?'回路':'物资 · 批次','烟雾指数',keys[1]+' ℃','CO ppm','分类','等级','操作'],a.map(z=>[B('pick',pos(z.i),'','link',z.i),zone(z.i),D?'QF-'+pad(z.i+1):stock(z.i),...z.x.slice(0,3).map(s=>s.toFixed(1)),names[z.c],ctag(z.lev),B('tolab','分析','','',z.i)])))
+}
+function home(){return `${pg===0?'<div id="counts">'+cards()+'</div>':''}<div class="twocol"><div id="map">${sceneView()}</div><div id="spot">${spot()}</div></div>${pg===0?'<div class="twocol below"><div id="trend">'+trend()+'</div>'+recent()+'</div>':'<div class="below" id="list">'+list()+'</div>'}`}
+function labOut(x){
+ let z=infer(x),out=!D&&Number(z.path[0][1].slice(4))>3
+ return title('模型输出',ctag(z.lev),'BrainCircuit')+`<div class="bodybox"><div class="out l${z.lev}"><b>${names[z.c]}</b><p>${z.note}。${out?'最近样本较远，请核对输入。':explain[z.c]}</p></div><h4>${D?'叶节点样本占比':'近邻加权票占比'}</h4>${join(names.map((n,i)=>`<div class="bar"><span>${n}</span><div><i style="width:${z.p[i]*100}%;background:${clr[Math.min(i,3)]}"></i></div><b>${(z.p[i]*100).toFixed(1)}%</b></div>`))}<p class="note">${D?'此叶含 '+z.n+' 个训练样本':'按 1 / (0.2 + 距离) 加权'}，占比不代表真实起火概率。</p><h4>${D?'树的判定路径':'最近的五个训练样本'}</h4>${join(z.path.map(([a,b],i)=>`<div class="route"><small>0${i+1}</small><b>${a}</b><span>${b}</span></div>`))}</div>`
+}
+function ai(){
+ return `<div class="twocol equal"><div class="panel">${title(method,'<small>交互试验</small>','SlidersHorizontal')}<div class="bodybox"><p>${pos(sel)} · 载入样例，或自行调整读数。</p><div class="choices">${join(names.map((n,i)=>B('preset',n,'','',i)))}</div><div id="ranges">${join(keys.map((k,j)=>`<label class="range"><span>${I(sensorIcons[j],17)}${k}</span><b id="lab${j}">${lab[j].toFixed(1)} ${units[j]}</b><input type="range" min="${lower[j]}" max="${upper[j]}" step=".1" data-j="${j}" value="${lab[j]}"></label>`))}</div><div class="actions">${B('preset','重置','RotateCcw','',0)+B('testlog','登记模拟事件','FilePlus2','primary')}</div><p class="note">独立提示条件为烟雾指数 ≥ 55 且 CO ≥ 22 ppm，或温度 ≥ ${D?65:70} ℃ 且温升 ≥ 4 ℃。数值仅供本课程演示。</p></div></div><div class="panel" id="out">${labOut(lab)}</div></div>`
+}
+function drillMap(){
+ let x=sampleAt(),init=cache.map(z=>{let x=defaultRead(z.i);return {x,i:z.i,...infer(x)}})
+ if(!D){init[sel].x=x;for(const i of adj(sel))init[i].x[0]=x[4];for(const a of init){a.x[4]=round(sum(adj(a.i).map(i=>init[i].x[0]))/adj(a.i).length);Object.assign(a,infer(a.x))}}
+ init[sel]={i:sel,x,...infer(x)}
+ return title(topics[scene],ctag(init[sel].lev),'Activity')+`<div class="canvas trial">${plan(sel,init,true)}<div class="legend">${pos(sel)} · ${names[init[sel].c]}</div></div>`
+}
+function drillSide(){
+ let x=sampleAt(),z=infer(x),maxZ=0,first=-1
+ for(let n=0;n<=mode;n++){let s=infer(sampleAt(n)).lev;maxZ=Math.max(maxZ,s);if(s&&first<0)first=n}
+ return title(pos(sel)+' · '+names[z.c],'<small>峰值 '+level[maxZ]+'</small>')+meters(x)+`<div class="bodybox"><div class="out l${z.lev}"><b>${mode===80?'推演结束':mode<10?'初始观测':mode<36?'信号变化':mode<=50?'集中研判':'回落与复核'}</b><p>${first<0?'尚未触发提示。':'首次提示 T+'+first+' s，'}${z.note}。${mode>50?'回落不自动关闭记录。':''}</p></div><h4>演练记录 · ${done.length} / 4</h4>${join(steps.map((s,i)=>B('done',s,done.includes(i)?'SquareCheckBig':'Square',done.includes(i)?'task yes':'task',i)))}</div>`
+}
+function ctrl(){
+ return `<div class="controls"><div class="row">${B('play',running?'暂停':mode===80?'重播':'播放',running?'Pause':'Play','primary')+B('reset','重置','RotateCcw')}<b id="timer">T+${pad(mode)} / 80 s</b>${tabs('speed',['1×','2×','4×'],[1,2,4].indexOf(speed))}</div><input type="range" min="0" max="80" value="${mode}" id="seek" aria-label="模拟时间"><div class="row"><small>初始</small><small>变化</small><small>峰值</small><small>复核</small></div></div>`
+}
+function drill(){
+ return `<div class="choices cases">${join(topics.map((t,i)=>B('scene',t,'',i===scene?'selected':'',i)))}<select aria-label="选择演练位置" id="point">${join(rows.map((x,i)=>'<option value="'+i+'" '+(i===sel?'selected':'')+'>'+pos(i)+'</option>'))}</select></div><div class="twocol"><div><div class="panel"><div id="drmap">${drillMap()}</div><div id="ctrl">${ctrl()}</div></div><p class="footnote">${story[scene]} 温升按模型输入范围限幅。拖动时间轴仅预览，播放时按出现的最高新等级登记事件。</p></div><div class="panel" id="side">${drillSide()}</div></div>`
+}
+function logs(){
+ return box(title('事件记录',tabs('filter',['全部','待签收','待复核','已归档'],filter),'History'),table(['编号','时刻',thing,'来源','研判类别','提示','处理状态','操作'],db.logs.filter(l=>!filter||l.stat===filter-1).map(l=>['#'+pad(l.id),l.time,pos(l.i),l.src,names[l.c],ctag(l.lev),['待签收','待复核','已归档'][l.stat],B('log',l.stat===0?'查看并签收':'查看详情','','',l.id)])))
+}
+function check(){
+ return `<div class="twocol equal"><div class="panel">${title('新增巡检','<select aria-label="位置" id="room">'+join(rows.map((x,i)=>'<option value="'+i+'" '+(i===sel?'selected':'')+'>'+pos(i)+'</option>'))+'</select>','ClipboardList')}<form class="bodybox" id="inspect">${join(checkItems.map((v,i)=>`<label class="route"><b>${v}</b><select aria-label="${v}" required><option value="">请选择</option><option>正常</option><option>待整改</option><option>待核实</option></select></label>`))}<button class="primary send">保存巡检</button></form></div>${box(title('巡检记录','<small>'+db.checks.length+' 次</small>'),table(['位置','时刻','异常项','详情'],db.checks.map((l,i)=>[pos(l.i),l.time,l.answers.filter(x=>x!=='正常').length,B('read','查看','','',i)])))}</div>`
+}
+function analytics(){
+ let a=R.cm,total=R.n[2],v=[['烟雾指数 ≥ 30','—',...R.baseline],...[[method,R],[D?'CO 低偏 10 ppm':'邻区信号填零',R.stress],[D?'去除 CO 重训':'去除邻区特征',R.ablation]].map(([n,r])=>[n,(100*r.accuracy).toFixed(2)+'%',r.missed,r.false])]
+ return `<div class="twocol equal"><div>${box(title('混淆矩阵','<small>行是真值，列是预测</small>','Grid3X3'),table(['类别',...names],a.map((r,k)=>[names[k],...r.map((n,i)=>i===k?'<strong class="accent">'+n+'</strong>':n)]))+`<div class="bodybox"><p>共 ${total} 个测试样本，正确分类 ${R.correct} 个。每类 ${total/names.length} 个样本。</p><h4>各类别召回率</h4>${join(a.map((r,i)=>`<div class="bar"><span>${names[i]}</span><div><i style="width:${100*r[i]/sum(r)}%"></i></div><b>${(100*r[i]/sum(r)).toFixed(1)}%</b></div>`))}</div>`)}</div><div>${box(title('干扰与对照试验'),table(['方案','多类准确率','漏报','误报'],v)+'<div class="bodybox"><p>把前两类归入非目标，其余类归入目标。漏报与误报按二分类计数，单一烟雾线只做二分类。这里比较模型输出，不含网页的独立提示条件。</p><h4>验证集选参</h4>'+table([D?'树深上限':'近邻数','正确数','验证集规模'],Object.entries(R.choices).map(([k,v])=>[k+(+k===R.best?' · 采用':''),v,R.n[1]]))+'</div>')}</div></div>`
+}
+
+
+const dlg=$('#box')
+function popup(h,s,wide=false){
+ dlg.className=wide?'wide':''
+ dlg.innerHTML=title(h,B('close','','X','square'))+'<div class="bodybox">'+s+'</div>'
+ if(!dlg.open)dlg.showModal()
+}
+function showLog(j){
+ let l=db.logs.find(l=>l.id===j)
+ popup('事件 #'+pad(j)+' · '+pos(l.i),`<div class="row">${ctag(l.lev)}<b>${names[l.c]} · ${l.time}</b></div><p>${l.src}　${infer(l.x).note}</p>${meters(l.x)}<p>${explain[l.c]}</p>${l.stat?'<p>签收于 '+l.ack+'</p>':''}${l.stat===2?'<p>复核于 '+l.end+' · '+l.memo+'</p>':l.stat===1?'<select id="result"><option>演练结束，已复核</option><option>干扰样例，已复核</option><option>已转专业人员跟进</option></select>':''}<div class="actions more">${B('copylab','在模型中复现','BrainCircuit','',j)}${l.stat!==2?B('ack',l.stat?'复核归档':'模拟签收','Check','primary',j):''}</div>`)
+}
+function show(){
+ shell();$('#page').innerHTML=pageTop()+[home,home,ai,drill,logs,check,analytics][pg]()+`<footer>${I('Info',15)}${help}</footer>`
+ $('#root').querySelectorAll('button:empty').forEach(b=>b.setAttribute('aria-label',b.dataset.a))
+ $$('button.square,.dotButton').forEach(b=>{b.title=({prev:'上一个',next:'下一个',large:'放大查看',nav:'事件中心',close:'关闭'})[b.dataset.a]||'操作';b.setAttribute('aria-label',b.title)})
+ if(pg===3)refreshDrill()
+}
+function go(i){
+ if(dlg.open)dlg.close()
+ if(i===3&&pg!==3)reset();running=false;pg=i;filter=0;if(i!==1){view=0;band=0}show();scrollTo(0,0)
+}
+function pick(i){
+ sel=i
+ if(dlg.open)dlg.close()
+ if(pg===3){reset();show();return}
+ if(pg===1&&band)band=group(sel)+1
+ if(pg>1)go(1);else show()
+ if(window.innerWidth<=760)$('#spot').scrollIntoView({behavior:'smooth',block:'nearest'})
+ else if(scrollY>450)scrollTo({top:70,behavior:'smooth'})
+}
+function reset(){mode=0;done=[];running=false;runId=0}
+function refreshDrill(){
+ if(pg!==3)return
+ $('#timer').textContent='T+'+pad(mode)+' / 80 s';$('#seek').value=mode
+ $('#side').innerHTML=drillSide();$('#drmap').innerHTML=drillMap()
+}
+function loadi(x){lab=x.slice();go(2)}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]'); if(!b)return
+ const a=b.dataset.a,k=+b.dataset.v
+ switch(a){
+ case 'close':dlg.close();break
+ case 'info':popup(brand+' · 操作指南',`<h4>01　定位与比较</h4><p>点击${thing}查看读数。切换平面视图可放大编号，使用左右箭头逐个查看。暂停数据可冻结模拟快照。</p><h4>02　模型试验</h4><p>在${tools[2][1]}拖动各项读数，查看${D?'分类树判定路径':'相邻训练样本'}。可将关注结果写入事件中心。</p><h4>03　播放与复核</h4><p>选择演练情景和位置，点击播放，再去事件中心签收和归档。巡检与事件可分别导出 CSV 文件。</p><p class="note">${help}</p>`);break
+ case 'nav':go(k);break
+ case 'live':live=!live;show();break
+ case 'stat':if(k===3)go(4);else{view=k===2?2:0;band=0;if(!D&&k===1)sel=cache.reduce((a,b)=>a.x[1]>b.x[1]?a:b).i;go(1);if(view)$('#list').scrollIntoView()}break
+ case 'flat':flat=!!k;show();break
+ case 'large':popup(D?zone(sel)+' · 楼层分布':'1 号库 · 货架分布','<div class="canvas zoom">'+plan()+'</div><p>点击编号返回测点详情</p>',true);break
+ case 'group':sel=k*8+sel%8;show();break
+ case 'pick':pick(k);break
+ case 'prev':case 'next':pick((sel+rows.length+(a==='prev'?-1:1))%rows.length);break
+ case 'band':band=k;$('#list').innerHTML=list();break
+ case 'view':view=k;$('#list').innerHTML=list();break
+ case 'hist':hist=k;$('#trend').innerHTML=trend();break
+ case 'chart':chart=k;$('#trend').innerHTML=trend();break
+ case 'load':loadi(cache[sel].x);break
+ case 'tolab':sel=k;loadi(cache[k].x);break
+ case 'copylab':{let l=db.logs.find(z=>z.id===k);sel=l.i;loadi(l.x);break}
+ case 'preset':lab=centers[k].slice();show();break
+ case 'testlog':if(infer(lab).lev===0){toast('当前为平稳样例，可调高读数试验');break}addLog(sel,lab,'模型试验');go(4);toast('模拟事件已登记');break
+ case 'scene':scene=k;reset();show();break
+ case 'reset':reset();show();break
+ case 'play':if(mode>=80)reset();running=!running;$('#ctrl').innerHTML=ctrl();refreshDrill();break
+ case 'speed':speed=[1,2,4][k];$('#ctrl').innerHTML=ctrl();break
+ case 'done':done=done.includes(k)?done.filter(x=>x!==k):done.concat(k);$('#side').innerHTML=drillSide();break
+ case 'filter':filter=k;show();break
+ case 'log':showLog(k);break
+ case 'ack':{let l=db.logs.find(x=>x.id===k);if(!l.stat){l.stat=1;l.ack=daytime()}else{l.stat=2;l.memo=$('#result').value;l.end=daytime()}save();dlg.close();show();toast(l.stat===1?'已签收，等待人工复核':'演练记录已归档');break}
+ case 'inspect':go(5);break
+ case 'read':{let l=db.checks[k];popup(pos(l.i)+' · '+l.time,join(checkItems.map((q,i)=>'<div class="route"><b>'+q+'</b><span>'+l.answers[i]+'</span></div>')));break}
+ case 'csv':csv('测点快照',[['位置','时刻',...R.keys,'类别','等级'],...cache.map(z=>[pos(z.i),daytime(),...z.x,names[z.c],level[z.lev]])]);break
+ case 'logcsv':csv('事件记录',[['编号','时间','位置','来源','类别','等级','签收时间','复核时间','结论',...R.keys],...db.logs.map(l=>[l.id,l.time,pos(l.i),l.src,names[l.c],level[l.lev],l.ack||'',l.end||'',l.memo,...l.x])]);break
+ case 'checkcsv':csv('巡检记录',[['时间','位置',...checkItems],...db.checks.map(l=>[l.time,pos(l.i),...l.answers])]);break
+ case 'out':csv('演练过程',[['情景','位置','时刻(s)',...R.keys,'类别','等级','导出时勾选项'],...seq(mode+1,i=>{let x=sampleAt(i),z=infer(x);return[topics[scene],pos(sel),i,...x,names[z.c],level[z.lev],done.map(j=>steps[j]).join(' / ')]})]);break
+ case 'data':saveFile('合成试验.json',JSON.stringify(R,null,2),'application/json');break
+ }
+})
+document.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)&&e.target.matches('g.tag')){e.preventDefault();pick(+e.target.dataset.v)}})
+document.addEventListener('submit',e=>{
+ if(e.target.id!=='inspect')return
+ e.preventDefault();db.checks.unshift({time:daytime(),i:+$('#room').value,answers:$$('#inspect select').map(x=>x.value)});sel=+$('#room').value;save();show();toast('巡检已保存在当前浏览器')
+})
+document.addEventListener('change',e=>{if(e.target.id==='point'){sel=+e.target.value;reset();show()}})
+document.addEventListener('input',e=>{
+ if(e.target.id==='seek'){running=false;mode=+e.target.value;refreshDrill();$('#ctrl [data-a="play"]').innerHTML=I('Play')+(mode===80?'重播':'播放');return}
+ if(e.target.dataset.j===undefined)return
+ const i=+e.target.dataset.j;lab[i]=+e.target.value;$('#lab'+i).textContent=lab[i].toFixed(1)+' '+units[i];$('#out').innerHTML=labOut(lab)
+})
+show()
+setInterval(()=>{
+ $('#now').textContent=daytime()
+ if(pg===3&&running&&!dlg.open){
+  for(let n=0;n<speed&&mode<80;n++){
+    mode++;let x=sampleAt(),l=infer(x).lev
+    if(l>runId){runId=l;addLog(sel,x,'演练 · '+topics[scene]);let b=$('nav [data-v="4"] em');if(b)b.textContent=waiting();else $('nav [data-v="4"]').insertAdjacentHTML('beforeend','<em>'+waiting()+'</em>')}
+  }
+  if(mode>=80){running=false;$('#ctrl').innerHTML=ctrl();toast('演练结束，事件可在事件中心复核')}
+  refreshDrill()
+ }
+ if(live&&pg<2&&!dlg.open){
+   ti++;if(ti%3===0){
+    const prevLevels=cache.map(z=>z.lev).join();cache=snap();$('#spot').innerHTML=spot();if(flat||prevLevels!==cache.map(z=>z.lev).join())$('#map').innerHTML=sceneView()
+    if(!pg){$('#trend').innerHTML=trend();$('#counts').innerHTML=cards()}
+    if(pg===1){let s=$('#list .scroll').scrollLeft;$('#list').innerHTML=list();$('#list .scroll').scrollLeft=s}
+   }
+ }
+},1000)
+
+
+/* Lucide icons
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+*/</script></body></html>
